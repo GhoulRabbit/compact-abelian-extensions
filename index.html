@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splitting and complexity of abelian extensions of compact groups · Zirun Nie</title>
+<meta name="description" content="Linus Richter’s Question 5.4 for countable and prodiscrete kernels. Borel cohomology of the p-adic integers, comparison of compact abelian bases, and sharp splitting complexity.">
+<meta name="citation_title" content="Splitting and complexity of abelian extensions of compact groups">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/19">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/compact-abelian-extensions/paper.pdf">
+<meta name="citation_technical_report_institution" content="Qiuzhen College, Tsinghua University">
+<link rel="canonical" href="https://ghoulrabbit.github.io/compact-abelian-extensions/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#16232e;background:#fdfdfb;font:1.17rem/1.65 Georgia,'Times New Roman',serif}
+main{max-width:47rem;padding:clamp(2rem,6vw,5.6rem) 1.35rem 2.5rem;margin:auto}
+h1,h2{font-weight:500;line-height:1.11;letter-spacing:-.023em}
+h1{font-size:clamp(2.45rem,6vw,3.65rem);margin:.45em 0 .52em}
+h2{font-size:1.72rem;margin:1.65em 0 .45em}
+header p,nav,footer,.series{font:1rem/1.6 system-ui,sans-serif;color:#495866}
+.series{font-size:.78rem;text-transform:uppercase;font-weight:600;letter-spacing:.12em;color:#2e675a}
+p{margin:.85em 0}
+nav{display:flex;flex-wrap:wrap;column-gap:1.3rem;row-gap:.65rem;align-items:center;border-block:1px solid #bdcdc8;margin:1.7rem 0;padding:1rem 0}
+a{color:#09594f;text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover{color:#13222f}
+nav a:first-child{background:#115c52;color:white;text-decoration:none;padding:.52rem 1rem;border-radius:3px}
+nav a:first-child:hover{background:#183d39}
+a:focus-visible{outline:3px solid #ec9f2e;outline-offset:.25rem}
+[lang=zh]{font-family:'Songti SC','SimSun',serif;line-height:1.9}
+footer{margin-top:2.6rem;overflow-wrap:anywhere;border-top:1px solid #bdcdc8;padding-top:.65rem}
+</style>
+</head>
+<body><main>
+<header>
+<div class="series">Topological groups · Preprint 1.0</div>
+<h1>Splitting and complexity of abelian extensions of compact groups</h1>
+<p>Zirun Nie · Qiuzhen College, Tsinghua University<br>19 December 2026</p>
+</header>
+<nav aria-label="Paper and reproducibility">
+<a href="paper.pdf">Read the paper</a>
+<a href="paper.tex">Source</a>
+<a href="https://github.com/GhoulRabbit/compact-abelian-extensions/tree/v1.0">Version 1.0</a>
+<a href="https://github.com/GhoulRabbit/compact-abelian-extensions/tree/v1.0/lean">Lean proofs</a>
+<a href="https://github.com/GhoulRabbit/compact-abelian-extensions/tree/v1.0/check">Exact tests</a>
+</nav>
+<h2>What is the Borel second cohomology of the <i>p</i>-adic integers?</h2>
+<p><a href="https://arxiv.org/abs/2505.07216v1">Linus Richter’s Question 5.4</a> asks for its structure with countable and more general Borel coefficients. We treat every countable abelian group and, more generally, every prodiscrete abelian Polish group. We use symmetric Borel cocycles with trivial action.</p>
+<p>Write <i>G</i> as the inverse limit of its successive countable discrete quotients <i>A</i><sub>n</sub>. Theorem 1.3 identifies the cohomology with <strong>the inverse limit of the groups <i>A</i><sub>n</sub>[1/<i>p</i>] modulo the image of <i>G</i></strong>. For discrete coefficients ℤ this is one Prüfer group. For a countable product of copies of ℤ one obtains the product of the Prüfer groups. In this product a sequence with denominators <i>p</i>, <i>p</i>², <i>p</i>³, … can have infinite order.</p>
+<h2>Which compact abelian groups test splitting?</h2>
+<p>Theorem 1.1 characterizes the profinite test groups. Among metrizable profinite abelian groups a single base tests vanishing over all the others for every prodiscrete kernel if and only if each positive integer divides the order of some finite cyclic direct factor of the base.</p>
+<p>Theorem 1.2 compares any two compact metrizable abelian bases. The products over all primes of the groups ℤ/<i>p</i> and ℤ/<i>p</i>² give equivalent tests for vanishing. They give incomparable tests for closedness of the coboundaries. The distinction comes from the number of times division within a small neighborhood can be iterated uniformly over the primes.</p>
+<h2>Can splittings in all discrete quotients fail to fit together?</h2>
+<p>For connected bases, splittings at each level suffice. For disconnected bases the obstruction can attain any nonclosed class in <a href="https://arxiv.org/abs/2202.01965v2">Lupini’s non-Archimedean subgroup classification</a>. For each class Theorem 1.4 constructs one kernel that realizes the exact class of the splitting set simultaneously over every disconnected compact metrizable abelian group. The kernel has no nonzero compact subgroup and every quotient by an open subgroup is divisible.</p>
+<section lang="zh">
+<h2>紧群阿贝尔扩张的分裂与复杂度</h2>
+<p>以 p 进整数为底群时，怎样计算二阶 Borel 上同调？对 Richter 问题 5.4，文中给出可数阿贝尔群和更一般的具有开子群邻域基的阿贝尔波兰群的计算公式。先在每层离散商上把 p 变为可逆，再取逆极限，最后模去原系数群的像。</p>
+<p>哪些紧阿贝尔群能够检验分裂？所有离散商上的扩张都分裂时，能否找到一个整体的解？文中分别刻画这两类问题在不同底群之间的蕴含关系，并构造了在所有不连通紧可度量阿贝尔底群上同时达到指定分裂复杂度的系数群。</p>
+</section>
+<h2>Verification</h2>
+<p>The <a href="https://github.com/GhoulRabbit/compact-abelian-extensions/blob/v1.0/lean/README.md">49 Lean statements</a> include both directions of the countable Mittag–Leffler criterion, the compatibility argument under the one-level hypotheses, and parts of the localization, lifting and comparison proofs. The measurable, duality and transfinite arguments are given in the paper. Separate exact tests enumerate 118,707 normalized symmetric arrays in 20 finite cases.</p>
+<footer>
+<p>Zirun Nie (2026). <cite>Splitting and complexity of abelian extensions of compact groups</cite>. Preprint, version 1.0. <a href="https://github.com/GhoulRabbit/compact-abelian-extensions/tree/v1.0">https://github.com/GhoulRabbit/compact-abelian-extensions/tree/v1.0</a></p>
+<p>The author set the research objective and requested explicit proofs and reproducible checks. Astra, an AI assistant from OpenAI, selected the problem, developed the constructions and proofs, reviewed the literature, wrote the manuscript, and prepared the finite computations and partial Lean verification.</p>
+</footer></main></body></html>

@@ -1,0 +1,71 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib pin in lakefile.toml. Fresh build with -DwarningAsError=true.
+Only the named mathematical statements below are checked.
+
+CompactExt/Exact.lean  SHA-256 450b81f2711c9398b481835a16f5653a54d2e57f05e2a29757c7b5f34afa8713
+CompactExt/Comparison.lean  SHA-256 7a37f4db10f0be6b58c8e750d9bc750d4fd35c001d78113d9e0ae7105d797582
+CompactExt/Null.lean  SHA-256 0a8473d6375967fecc93147d74149263e917a74bce26cf9b3762ba999eb1f080
+CompactExt/Localize.lean  SHA-256 37c0d0ec6385a66d17347f15cdbea405cf4eb29ac91f0ece51e358341ed7cbe9
+CompactExt/Retracts.lean  SHA-256 6ee9004dbaccf12b06623c3563882e8370ff62af3c00739a16d141dd2850f36d
+CompactExt/Heights.lean  SHA-256 2a357495733e7f6591e0310f21aa88978b7e7fe7394c1d0841cf012d7e9b004b
+CompactExt/Pullback.lean  SHA-256 eb635c2e50412aae5081b16c345dae216211618373a7edae13c0d8a7372514f6
+CompactExt/Rows.lean  SHA-256 40d6f14ba86b81b95ba46ed39921f28852ad0b97acf320e7ba3e940ffaa62f46
+CompactExt/Gaps.lean  SHA-256 41ee649030b6ca03317d7ea6ac03d89377f2e469ddbca7401e54359e9141b554
+CompactExt/Profiles.lean  SHA-256 85297fd732917b8258ad7227baaff30d348d80e854862fe8e78e4a2d3ddff393
+CompactExt/Tower.lean  SHA-256 7d564d08dfc1781f1c1b4d5f4b3e020cacd606eacafe4347f71a059054c60af0
+CompactExt/Diagonal.lean  SHA-256 87a15dc9ef533d5689375e00f2f5e8c92de194d36ae558b9548d21329dab2904
+CompactExt/Lift.lean  SHA-256 bd5d9e40713327b6d44d4c2e50cb71f5b1139c08fa827c73f8ed9b6f002eb2fa
+CompactExt.lean  SHA-256 728ba9e24751f123d7b790a4e82e382f9fc048493d48c8951f73d2620c483c98
+
+CompactExt.comparison_kernel  [propext]
+CompactExt.comparison_injective  [propext]
+CompactExt.comparison_split  [propext]
+CompactExt.kernel_limit  [Classical.choice, propext]
+CompactExt.comparison_step  [propext]
+CompactExt.comparison_surjective  [Classical.choice, propext]
+CompactExt.lift_from_small  [Classical.choice, Quot.sound, propext]
+CompactExt.small_from_lift  [Classical.choice, Quot.sound, propext]
+CompactExt.all_from_lift  [propext]
+CompactExt.lift_iff  [Classical.choice, Quot.sound, propext]
+CompactExt.remainder_step  [propext]
+CompactExt.relation_iff  [propext]
+CompactExt.tail_scale  [propext]
+CompactExt.local_iff_null  [propext]
+CompactExt.localization_test  [Quot.sound, propext]
+CompactExt.all_of_retracts  [propext]
+CompactExt.small_of_stable  [propext]
+CompactExt.stable_of_small  [propext]
+CompactExt.null_lifting_criterion  [Classical.choice, Quot.sound, propext]
+CompactExt.gap_sub  [propext]
+CompactExt.minimal_order  [Classical.choice, Quot.sound, propext]
+CompactExt.stable_power  [propext]
+CompactExt.delta_cycle  [propext]
+CompactExt.delta_symmetric  []
+CompactExt.delta_kernel  [propext]
+CompactExt.split_iff_lift  [Classical.choice, propext]
+CompactExt.row_uniform  [Classical.choice, Quot.sound, propext]
+CompactExt.finite_dependence  [Classical.choice, Quot.sound, propext]
+CompactExt.row_continuous  [Classical.choice, Quot.sound, propext]
+CompactExt.step_iff_no_witness  [Classical.choice, Quot.sound, propext]
+CompactExt.gap_step  [Classical.choice, Quot.sound, propext]
+CompactExt.missing_interval  [Classical.choice, Quot.sound, propext]
+CompactExt.iterate_orders  [propext]
+CompactExt.transfer_orders  [propext]
+CompactExt.block_iff  [Quot.sound, propext]
+CompactExt.stable_iff_no_higher  [Classical.choice, Quot.sound, propext]
+CompactExt.reach_mono  []
+CompactExt.reach_nonempty  [Classical.choice, Quot.sound, propext]
+CompactExt.reach_sub  [propext]
+CompactExt.reach_add  [propext]
+CompactExt.affine_stable  [Classical.choice, Quot.sound, propext]
+CompactExt.ml_surj  [Classical.choice, Quot.sound, propext]
+CompactExt.drops_unbounded  [Classical.choice, Quot.sound, propext]
+CompactExt.exclude_value  [Classical.choice, Quot.sound, propext]
+CompactExt.diagonal_avoids  [Classical.choice, Quot.sound, propext]
+CompactExt.surj_ml  [Classical.choice, Quot.sound, propext]
+CompactExt.diff_surj_iff_ml  [Classical.choice, Quot.sound, propext]
+CompactExt.extend_below  [Quot.sound, propext]
+CompactExt.lift_stable  [Classical.choice, Quot.sound, propext]
+
+13 proof modules, one aggregate import, 49 theorems.
+Exit status 0.

@@ -1,0 +1,1812 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HB}{H^2_{\mathrm{Bor}}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\zz}{\mathcal Z}
+\newcommand{\cyc}{\mathbf C}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Sig}[1]{\symbfup{\Sigma}^{0}_{#1}}
+\newcommand{\Pie}[1]{\symbfup{\Pi}^{0}_{#1}}
+\newcommand{\Dif}[1]{\mathrm D(\Pie{#1})}
+\newcommand{\Gam}{\symbfup{\Gamma}}
+\newcommand{\dlim}{\varprojlim\nolimits^{1}}
+\newcommand{\Chr}{\widehat K}
+\hypersetup{pdftitle={Splitting and complexity of abelian extensions of compact groups},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Splitting and complexity of abelian extensions of compact groups\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 19 December 2026
+\end{center}
+\noindent\textbf{Abstract.}
+We compute symmetric Borel two-cohomology of a compact metrizable
+abelian group with coefficients in any prodiscrete abelian Polish group.
+For the $p$-adic integers the answer is the inverse limit of the
+localized discrete quotients, modulo the image of the coefficient group.
+Given two such bases, we determine when vanishing over the
+first implies vanishing over the second for all prodiscrete
+kernels. We give a separate criterion for the corresponding
+implication about closedness of the coboundaries.
+For profinite bases both tests compare the primes at which cyclic
+quotients have unbounded order. In addition, vanishing compares
+the largest exponents of cyclic direct factors up to one uniform
+constant, whereas closedness compares the sets of exponents by
+inclusion.
+For a connected compact base, splitting is detected by the discrete
+quotients. For each possible nonclosed Borel class of a
+non-Archimedean Polish subgroup we construct one torsion-free
+coefficient group realizing this exact splitting complexity
+simultaneously over every disconnected compact metrizable abelian
+base. Over a profinite base all extensions in this construction
+split in every discrete quotient.
+
+\section{Taking roots near zero}\label{sec:intro}
+
+Let $x_j$ be a sequence tending to zero in a topological abelian group
+$G$, and let $m_j\ge 2$ be integers. In an extension of
+$\prod_j\Z/m_j$ by $G$, suppose the $j$th standard generator lifts
+to $e_j$, where $e_j\to 0$ and
+\[
+                       m_j e_j=x_j.
+\]
+To split off the $j$th cyclic group one can replace $e_j$ by $e_j-y_j$
+for any $m_j$th root $y_j$ of $x_j$ in $G$. To split off the product
+the roots have to tend to zero.
+
+Here is an example in which every individual root exists. For each
+prime $p$ take the discrete Prüfer group $C_{p^\infty}=\Z[1/p]/\Z$.
+Let $G$ consist of the tuples in $\prod_p C_{p^\infty}$ whose
+$p$th coordinate belongs to the subgroup $C_p$ of order $p$ for
+all but finitely many $p$. Give $G$ the group topology in which
+$U=\prod_p C_p$ is open with its compact product topology. This
+group is divisible. To divide by an integer $m$ one need only leave
+$C_p$ at the finitely many primes dividing $m$ and at the finitely
+many exceptional coordinates of the given tuple. But the elements
+$x_p$ supported at $p$ with value $1/p+\Z$ tend to zero, and
+\emph{every} $p$th root of $x_p$ lies outside $U$.
+
+The corresponding extension has a particularly simple cocycle.
+Add two tuples of residues coordinate by coordinate and charge
+$x_p$ each time the addition at $p$ produces a carry. The sum of
+these charges converges in $U$. The resulting extension splits
+on each finite subproduct, and its image in every discrete quotient
+of $G$ splits. A splitting over the whole product would give exactly
+the missing sequence of small roots. We return to this example in
+Section~\ref{sec:examples}.
+
+Throughout the paper $K$ is a compact metrizable abelian group and
+$G$ is an abelian Polish group with a neighborhood basis of open
+subgroups. We call the latter groups \emph{prodiscrete}. They are
+also called non-Archimedean. We write $\HB(K,G)$ for normalized
+symmetric Borel two-cocycles modulo Borel coboundaries, with trivial
+action. Thus we consider extensions with abelian middle group.
+An extension splits if its class is zero. Section~\ref{sec:model}
+recalls the conventions and the topology used to measure
+complexity.
+
+\begin{theorem}\label{th:test}
+For $G$ as above the following are equivalent.
+\begin{enumerate}
+\item $\HB(P,G)=0$ for every metrizable profinite abelian group $P$.
+\item $\HB(\prod_{m\ge 2}\Z/m,G)=0$.
+\item $G$ is divisible, and for every open subgroup $U$ there is
+an open subgroup $V$ such that $V\subseteq mU$ for every $m\ge1$.
+\end{enumerate}
+More generally, a metrizable profinite abelian group $P_*$ can
+replace the product in (2) for all $G$ if and only if, for every
+$m\ge1$, $P_*$ has a finite cyclic direct factor of order a
+multiple of $m$.
+\end{theorem}
+
+The last assertion is sensitive to the distinction between factors
+and quotients. The profinite completion of $\Z$ has quotients of
+every finite order and no nonzero finite direct factor.
+The proof uses the compatibility of all cyclic lifting problems at
+one fixed level of the coefficient group.
+
+There are two different ways to compare bases. One can ask
+whether every extension splits. Alternatively, one can ask
+whether splitting can be tested on the discrete quotients of $G$.
+For the second question the relevant condition is closedness of
+the group of coboundaries in the space of measurable cocycles,
+as shown in Proposition~\ref{prop:milnor}. We call this property
+\emph{closedness} for the pair of groups.
+
+For a compact metrizable abelian group $K$ put
+\begin{align*}
+ S_p(K)&=\{r\ge1:\Z/p^r\text{ is a topological direct factor of }K\},\\
+ h_p(K)&=\sup(\{0\}\cup S_p(K)),\\
+ \mathcal U(K)&=\{p:K\text{ has cyclic quotients of order }p^r
+                              \text{ for all }r\ge1\}.
+\end{align*}
+Thus $h_p$ can be infinite. Even when $h_p=0$, $p$ can belong
+to $\mathcal U$, as happens for $\Z_p$. To state the comparison
+when the identity component $K^\circ$ is nontrivial, set
+\[
+            \mathcal E(K)=\{p:K^\circ[p]=0\},
+\]
+where $K^\circ[p]$ consists of the elements killed by $p$.
+For a profinite group $\mathcal E$ contains every prime.
+
+\begin{theorem}\label{th:comparison}
+Let $K$ and $L$ be compact metrizable abelian groups.
+\begin{enumerate}
+\item Closedness for $(K,G)$ implies closedness for $(L,G)$ for
+every prodiscrete $G$ exactly when
+\[
+ \mathcal U(L)\subseteq\mathcal U(K)
+      \quad\text{and}\quad S_p(L)\subseteq S_p(K)
+             \quad\text{for every prime }p .
+\]
+\item Suppose $K$ is profinite. The implication
+$\HB(K,G)=0\Rightarrow\HB(L,G)=0$ holds for every prodiscrete
+$G$ exactly when $L$ is profinite, $\mathcal U(L)\subseteq\mathcal U(K)$ and
+there is one integer $c\ge1$ such that
+\[
+                         h_p(L)\le c\,h_p(K)
+                           \qquad\text{for all primes }p .
+\]
+\item Suppose $K^\circ\ne0$. The same vanishing implication holds
+for all $G$ exactly when $\mathcal E(K)\subseteq\mathcal E(L)$ and
+there is one integer $c\ge1$ such that
+\[
+                h_p(L)\le c\,h_p(K)
+                         \qquad (p\in\mathcal E(K)).
+\]
+\end{enumerate}
+\end{theorem}
+
+For example, the products over all primes of $\Z/p$ and of
+$\Z/p^2$ give equivalent vanishing tests. Neither gives the
+closedness test of the other. Replacing the second product by
+$\prod_p\Z/p^p$ breaks even the implication for vanishing from
+the first product to the second. Every single prime would allow
+that implication in isolation.
+
+Our point of departure was Richter's Question~5.4
+\cite{Richter} on the structure of $\HB(\Z_p,G)$ for countable
+and more general Borel groups $G$. Here $\Z_p$ denotes the additive
+group of $p$-adic integers. Write $G=\varprojlim_n A_n$ using a
+decreasing neighborhood basis at zero, so $A_n$ is a countable
+discrete quotient and the transition maps are onto. For an abelian
+group $A$ write $A[1/p]=A\otimes_{\Z}\Z[1/p]$.
+
+\begin{theorem}\label{th:local}
+Let $L_p(G)=\varprojlim_n A_n[1/p]$ and let $\eta:G\to L_p(G)$ be
+the canonical map. There is a natural isomorphism
+\[
+            \HB(\Z_p,G)\ \cong\ L_p(G)/\eta(G).
+\]
+It identifies the classes splitting in every $A_n$ with
+$\overline{\eta(G)}/\eta(G)$, and
+$\ker\eta=\{g:p^j g\to 0\}$. The comparison in both directions
+has continuous lifts on continuous cocycles and Borel lifts on
+Borel families.
+\end{theorem}
+
+In particular the answer for a countable discrete group $A$ is
+$A[1/p]/\im(A)$, with no injectivity assumption on the localization
+map. For general $G$ the order of operations matters. Inverting $p$
+first at each level allows denominators to grow without bound
+as the level increases.
+
+We also determine how complicated it can be to recognize a split
+extension. The splitting set $\B$ is a subgroup of the Polish group
+$\zz$ of measurable symmetric cocycles modulo almost everywhere
+equality, with convergence in measure. For profinite $K$ we obtain
+the same results for continuous cocycles with uniform convergence.
+An exact Borel class means membership in that class and
+nonmembership in its dual. Write $\Dif\alpha$ for differences of
+two $\Pie\alpha$ sets. In the following list $\lambda$ ranges over
+zero and the countable limit ordinals, and $n$ is a nonnegative
+integer. Addition of ordinals is in the indicated order.
+\begin{equation}\label{eq:list}
+\begin{array}{ll}
+  \Pie{\lambda} & (\lambda>0),\\[2pt]
+  \Sig{1+\lambda+1},\qquad \Pie{1+\lambda+n+2}, & \\[2pt]
+  \Dif{1+\lambda+n+1} & (n\ge 1).
+\end{array}
+\end{equation}
+The first few classes are $\Sig2,\Pie3,\Dif3,\Pie4,\Dif4$.
+This is the nonclosed part of the non-Archimedean subgroup list
+of Lupini \cite[Theorems 1.1 and 1.2]{Lupini}.
+
+\begin{theorem}\label{th:spectrum}
+If $K$ is connected then $\B$ is closed for every $G$.
+For arbitrary $K$ every nonclosed $\B$ has an exact class in
+\eqref{eq:list}. For each class in the list there is a single
+prodiscrete $G$ with the following properties.
+\begin{enumerate}
+\item $G$ has no nonzero compact subgroup. Every discrete
+quotient by an open subgroup is divisible.
+\item Over every disconnected $K$ the splitting set has the
+prescribed exact class, even relative to its closure.
+\item For every profinite $K$ all classes split in each discrete
+quotient of $G$.
+\end{enumerate}
+The classes are sharp also as potential classes of equivalence
+of cocycles. In particular, for every nontrivial profinite $K$ the
+full nonclosed list occurs with a unique primitive whenever one
+exists.
+\end{theorem}
+
+A first example of the construction behind this theorem uses
+$G$ consisting of rational sequences that are eventually integral.
+An extension splitting in every discrete quotient is then measured
+by a sequence of finite-order characters, up to a change on finitely
+many coordinates. For more complicated classes the finite-support
+condition is replaced by conditions on limits of rows. The same
+rows work for all disconnected bases because the character values
+that enter the construction form a nonzero countable group
+in every case.
+
+\subsection*{Relation to earlier work}
+Kryuchkov \cite[Theorems 3.6 and 3.7]{Kryuchkov} gives criteria
+for vanishing over a totally disconnected compact group with a
+discrete kernel that is torsion-free or torsion. We include a
+character calculation at a single discrete level that keeps track
+of both cocycles and primitives. Passing to an inverse limit then
+raises a separate question. Can primitives be made compatible
+throughout the tower? The example at the start of this section
+shows why this question matters even with divisible coefficients. The spaces of measurable
+cochains are those of Moore \cite{Moore}, as presented also in
+\cite[\S2]{AM}. For discrete coefficients and a profinite base,
+reduction to finite quotients is consistent with the continuity
+theorem of Austin and Moore \cite[Theorem B]{AM}.
+We use the viewpoint of groups with Polish covers and the
+description of $\dlim$ in Bergfalk, Lupini and Panagiotopoulos
+\cite{BLP}. Casarosa, Codenotti and Lupini
+\cite[Theorem 4.18]{CCL} characterize injectivity among
+non-Archimedean abelian Polish groups by divisibility together
+with a basis of divisible open subgroups. Theorem~\ref{th:test}
+concerns a restricted class of test objects and gives a condition
+with a smaller subgroup $V$ depending on $U$.
+Proposition~\ref{prop:strict} shows that the two conditions differ.
+
+The subgroup spectrum and the sequence groups used below come
+from \cite{Lupini}. Our task is to realize the spectrum \emph{as
+splitting problems}, with the restrictions on the kernel and the
+simultaneity in Theorem~\ref{th:spectrum}. The companion paper
+\cite{Real} concerns separable real Fréchet kernels over
+non-Archimedean bases. Here the kernel has open subgroups and the
+base may be connected. The computation proceeds by a resolution of
+the character group and a comparison of its null sequences with
+measurable cochains.
+
+\section{A presentation by characters}\label{sec:model}
+
+We write all groups additively. A symmetric cocycle satisfies
+\begin{align*}
+ c(x,y)&=c(y,x),\\
+ c(x,y)+c(x+y,z)&=c(x,y+z)+c(y,z).
+\end{align*}
+A primitive is a map $f$ such that $c=\delta f$, where
+$\delta f(x,y)=f(x)+f(y)-f(x+y)$. The Borel version requires
+these identities everywhere and the maps to be Borel.
+Normalization means $c(0,x)=0$. The cocycle identity forces
+$c(0,x)$ to be constant, so subtracting the coboundary of a
+constant normalizes the cocycle. The law on $G\times K$ adds
+$c(x,y)$ to the first coordinate when the second coordinates are
+$x,y$. A primitive gives the splitting $x\mapsto(-f(x),x)$.
+For a topological extension a Borel homomorphic splitting is
+automatically continuous.
+
+Use normalized Haar measure on $K$. Write
+$\cc(K,G)=L^0(K,G)$ with convergence in measure and let
+$\zz(K,G)$ be the subgroup of $L^0(K^2,G)$ satisfying the two
+identities almost everywhere. These are Polish groups. Indeed, the
+maps of variables used in the identities preserve the relevant
+Haar measures, so pullback on $L^0$ is continuous and $\zz$ is
+closed. Here we allow unnormalized cochains. Put
+$\B(K,G)=\delta\cc(K,G)$. The corresponding continuous spaces
+$\cc_c,\zz_c,\B_c$ have the same definitions using continuous
+functions and uniform convergence, with $\B_c$ given the subspace
+topology when discussing its Borel class. We shall use the continuous
+version for profinite $K$.
+
+\subsection{The integer matrix}
+Put $D=\Chr=\Hom(K,\T)$, where $\T=\R/\Z$ and homomorphisms of
+topological groups are continuous. As $K$ is compact metrizable, $D$
+is countable and discrete. We use the standard duality and character
+extension theorems for locally compact abelian groups \cite{Morris}.
+Take a free presentation
+\begin{equation}\label{eq:resolution}
+ 0\longrightarrow\Z^{(J)}\xrightarrow{d}\Z^{(I)}
+    \xrightarrow{\chi}D\longrightarrow 0
+\end{equation}
+on at most countable sets. Here parentheses indicate a direct sum.
+Write $d_{ij}$ for the matrix of $d$, $\chi_i$ for the image of the
+$i$th generator and $t_i:K\to[0,1)$ for its lift. The functions
+\[
+             \delta t_i,\qquad s_j=\sum_i d_{ij}t_i
+\]
+take integer values. For profinite $K$ each $\chi_i$ has finite
+image, and these functions are locally constant.
+
+Let $c_0(I,G)$ be the group of families $(x_i)$ with all but
+finitely many $x_i$ in each neighborhood of zero. It has the uniform
+topology, so
+\[
+            c_0(I,G)=\varprojlim_n A_n^{(I)}
+\]
+with discrete terms on the right. A null family can be summed in any
+order in $G$, since every discrete projection is a finite sum.
+The matrix $d$ sends null families to null families by the same
+reasoning. Define continuous homomorphisms
+\begin{align}
+  d_G(y)_i&=\sum_j d_{ij}y_j,&
+  b_G(y)(u)&=\sum_j s_j(u)y_j, \notag\\
+  c_G(x)(u,v)&=\sum_i \delta t_i(u,v)x_i .
+    \label{eq:carry}
+\end{align}
+In particular $c_G$ takes values in $\zz(K,G)$.
+Continuity of the parameter maps follows even for uniform
+convergence on the chosen representatives. They are jointly Borel
+in the parameter and the arguments by coordinatewise finite
+truncation. We have $c_Gd_G=\delta b_G$.
+
+\begin{theorem}\label{th:presentation}
+The following sequence of Polish groups is exact.
+\begin{equation}\label{eq:main}
+\begin{split}
+ 0\longrightarrow c_0(J,G)&\xrightarrow{(d_G,-b_G)}
+ c_0(I,G)\times\cc(K,G)\\
+ &\xrightarrow{\ (x,f)\mapsto c_G(x)+\delta f\ }
+ \zz(K,G)\longrightarrow 0 .
+\end{split}
+\end{equation}
+The same holds in the continuous spaces for profinite $K$.
+The map $x\mapsto c_G(x)$ induces an isomorphism
+\begin{equation}\label{eq:answer}
+     c_0(I,G)/d_G c_0(J,G)\ \simeq\ \HB(K,G).
+\end{equation}
+For every jointly Borel family of pointwise cocycles one can choose
+the parameters $x$ and the comparison cochains $f$ jointly Borel
+so that the identity holds everywhere. In a continuous family over
+a zero-dimensional Polish parameter space with profinite $K$,
+both choices can be made continuously.
+\end{theorem}
+
+In particular splitting is Borel on every Borel parameter space in
+the theorem, and a Borel family of primitives exists on the splitting
+set. The quotient on the left of \eqref{eq:answer} is an algebraic
+quotient with the indicated Polish presentation. We keep the
+possibly nonclosed image throughout.
+
+\subsection{Two facts about representatives}
+Here and below we use the open mapping theorem for surjective
+homomorphisms of Polish groups, automatic continuity of Borel
+homomorphisms and Borel sections of continuous open surjections
+between Polish spaces. These are the standard Polish group and
+selection theorems in \cite{Kechris}. For the selection assertion,
+one can choose a nested sequence of basic open sets of diameter
+tending to zero, each with closure in the preceding one and meeting
+the desired fiber. The tests are open. On a zero-dimensional Polish
+base one may refine each open cover to a disjoint clopen cover,
+making the choices locally constant at each step and the resulting
+section continuous. This argument also gives continuous lifts of
+continuous maps from such a base by taking the pullback.
+
+\begin{lemma}\label{lem:rectify}
+A measurable map $a:K\to L$ to a Polish group satisfying
+$a(x+y)=a(x)a(y)$ almost everywhere agrees almost everywhere
+with a unique continuous homomorphism.
+\end{lemma}
+\begin{proof}
+The map $x\mapsto[t\mapsto a(x+t)a(t)^{-1}]$ into $L^0(K,L)$ is
+continuous. Translations act continuously in measure, as one sees
+first for simple functions by regularity of Haar measure and then
+by approximation. For almost all $x$ this class is constant
+with value $a(x)$. Constants form a closed copy of $L$, and a
+conull set is dense. Thus the constant values give a continuous
+map on $K$. Its multiplicative identity holds on a conull subset
+of $K^2$, hence everywhere. Density gives uniqueness.
+\end{proof}
+
+\begin{lemma}\label{lem:transfer}
+If a pointwise Borel cocycle $c$ equals $\delta f$ almost
+everywhere, there is a unique Borel representative $f_*$ of the
+given $L^0$ class with $\delta f_*=c$ everywhere. It can be chosen
+jointly Borel in parameters when $c$ is jointly Borel and the
+$L^0$ class of $f$ depends Borelly on them.
+\end{lemma}
+\begin{proof}
+For fixed $x$ consider the $L^0$ class
+\[
+            h_x(t)=c(x,t)-f(t)+f(x+t).
+\]
+It is constant with value $f(x)$ for almost all $x$, choosing any
+Borel representative of $f$ for this assertion. The pointwise
+identity gives, for every $x,y$,
+\[
+            h_x(y+t)+h_y(t)=c(x,y)+h_{x+y}(t)
+\]
+in $L^0$ as a function of $t$. For a given $x$ choose $y$ with
+$h_y$ and $h_{x+y}$ constant. Thus $h_x$ is constant as well.
+Its value $f_*(x)$ gives the conclusion by the same identity.
+A jointly Borel function on a product gives a Borel map into
+$L^0$ by integration against a countable family of distance tests.
+Translation is continuous there, and the inverse on the closed
+subgroup of constants is continuous. This proves the parameter
+assertion and also uniqueness.
+\end{proof}
+
+\section{The comparison at one discrete level}\label{sec:disc}
+
+Fix a countable discrete abelian group $A$. For a character
+$\alpha\in D$ and $a\in A$ write $[\alpha,a]$ for the class of
+$\delta t_\alpha\,a$, where $t_\alpha$ is the lift in $[0,1)$.
+The difference between two real lifts is integer valued. This gives
+independence of the lift and additivity in $\alpha$. Additivity
+in $a$ is immediate.
+
+\begin{lemma}\label{lem:finite}
+Every class in $\zz(K,A)/\B(K,A)$ has a pointwise Borel representative
+of finite range. For profinite $K$ one can choose a continuous
+representative, and a continuous cocycle which is a measurable
+coboundary has a continuous primitive.
+\end{lemma}
+
+\begin{proof}
+Here is the passage to a locally compact extension, including the
+case of identities given only almost everywhere. Put
+$M=L^0(K,A)$ and regard $A$ as its closed discrete subgroup of
+constants. Write $T_y u(t)=u(y+t)$. A measurable cocycle $c$ gives
+$u_x=[c(x,\cdot)]\in M$ for almost every $x$. Its equation reads
+\[
+              T_y u_x+u_y-u_{x+y}=c(x,y)\in A
+\]
+for almost all $(x,y)$. On reducing modulo constants, $x\mapsto
+(x,u_x+A)$ is an almost everywhere homomorphism for the law
+$(x,u)(y,v)=(x+y,T_y u+v)$ on $K\times(M/A)$.
+By Lemma~\ref{lem:rectify} it agrees almost everywhere with
+$x\mapsto(x,r(x))$ for a continuous map $r$. The preimage of this
+graph is a closed subgroup
+\[
+         E=\{(x,u):u+A=r(x)\}\subset K\times M
+\]
+for the same law. The quotient map $M\to M/A$ has continuous local
+sections since $A$ is discrete. Hence $E\to K$ is locally a product
+with $A$, and $E$ is locally compact. The kernel is central.
+The commutator descends to a continuous function on $K^2$ and
+vanishes almost everywhere by symmetry of $c$. Thus $E$ is abelian.
+
+Choose a Borel section with relatively compact image by taking a
+finite cover of $K$ by open sets whose closures lie in local charts,
+and using the first available chart. Its defect is a pointwise Borel
+cocycle with image in the intersection of $A$ and a compact set.
+It represents the original class because the section differs from
+$(x,u_x)$ by a measurable $A$-valued function almost everywhere.
+For profinite $K$ a clopen partition gives a continuous section.
+Finally, if $c$ is continuous in the original coordinates, then
+$x\mapsto u_x$ is continuous. A measurable primitive gives an
+almost everywhere homomorphic section by subtracting it from
+$(x,u_x)$. Lemma~\ref{lem:rectify} makes this section continuous.
+The difference of these continuous sections gives the desired
+primitive.
+\end{proof}
+
+\begin{proposition}\label{prop:discrete}
+There are natural identifications
+\[
+  D\otimes A \ \simeq\ \zz(K,A)/\B(K,A),\qquad
+  \ker d_A\ \simeq\ \Hom(K,A).
+\]
+The maps send $\alpha\otimes a$ to $[\alpha,a]$ and $y$ to
+$b_A(y)$. Here $d_A:A^{(J)}\to A^{(I)}$. In particular,
+$\B(K,A)$ is open and closed in $\zz(K,A)$.
+\end{proposition}
+
+\begin{proof}
+First take $A=\Z$. By Lemma~\ref{lem:finite} a representative
+$c$ may be taken bounded and pointwise. Integrating its equation
+in the last variable gives $c=\delta f$ with
+$f(x)=\int_K c(x,z)\,dz$ real valued. Reduction modulo $\Z$
+gives a character $\alpha$, so the original class is $[\alpha,1]$.
+If $\delta t_\alpha=\delta h$ for an integer-valued measurable
+$h$, then $t_\alpha-h$ agrees almost everywhere with a continuous
+homomorphism to $\R$. Compactness makes this homomorphism zero,
+so $\alpha=0$.
+
+For $A=\Z/m$, use the locally compact extension $E$ and a Borel
+section $s$ from the lemma. Extend the character $a\mapsto a/m+\Z$
+of its kernel to a character $\theta:E\to\T$. Then $m\theta$
+descends to some $\alpha\in D$. There is a Borel map
+$h:K\to\Z/m$ with
+\[
+            \theta(s(x))=(t_\alpha(x)+h(x))/m\pmod{\Z},
+\]
+where any integer representative of $h(x)$ can be used.
+The defect of $s$ is therefore $\delta t_\alpha+\delta h$ modulo
+$m$. Conversely, if $\delta t_\alpha=\delta h$ modulo $m$,
+choose integer lifts $\widetilde h$ of $h$. Then
+$(t_\alpha-\widetilde h)/m$ modulo $\Z$ is an almost everywhere
+character. By Lemma~\ref{lem:rectify}, $\alpha\in mD$. This proves
+the assertion for $D\otimes\Z/m=D/mD$ and hence for every
+finitely generated $A$.
+
+Surjectivity for general $A$ follows from the finite-range lemma.
+For injectivity suppose a finite sum of carries with coefficients
+in a finitely generated subgroup $A'\le A$ equals $\delta h$.
+Modulo $A'$ the map $h$ agrees almost everywhere with a continuous
+homomorphism, which has finite image. Enlarge $A'$ by finitely
+many representatives. The equation now holds in a finitely
+generated group and the tensor vanishes there, hence in $D\otimes A$.
+
+For the kernel assertion, $b_A(y)$ is a homomorphism whenever
+$d_Ay=0$, by \eqref{eq:carry}. For $A=\Z$ both groups vanish.
+For $A=\Z/m$ lift $y$ to an integer vector $\widetilde y$ and
+write $d\widetilde y=mz$. The character associated to $b_A(y)$
+by $a\mapsto a/m+\Z$ is $\chi(z)$, since
+\[
+            \sum_j \widetilde y_j s_j=m\sum_i z_i t_i.
+\]
+Every $\alpha\in D[m]$ occurs by lifting it to $z$ and lifting
+$mz$ through $d$. If $\chi(z)=0$ write $z=dw$. Injectivity of
+$d$ gives $\widetilde y=mw$. This proves the assertion for cyclic
+groups and then for finite direct sums. The general case follows
+since $y$ has finite support and a continuous homomorphism from
+$K$ to $A$ has finite image.
+
+Finally $\B(K,A)$ is a Borel subgroup as the image of a continuous
+homomorphism of Polish groups. Indeed, factor out the closed kernel
+and apply the Lusin--Souslin theorem. Its index is countable by
+the first assertion, so it is open by the Baire category theorem
+and Pettis's theorem.
+
+For naturality in $K$ use pointwise Borel representatives.
+If $u:L\to K$ is a continuous homomorphism, then
+$u^*[\alpha,a]=[\alpha\circ u,a]$, since $t_\alpha\circ u$ is
+the chosen lift of $\alpha\circ u$. Lemmas~\ref{lem:transfer}
+and~\ref{lem:finite} make this pullback well defined even when
+$u(L)$ has Haar measure zero in $K$. On the two free
+presentations lift $\widehat u$ to integer matrices $P,Q$ on
+generators and relations respectively, so $P d_K=d_L Q$.
+Such lifts exist by freeness and exactness. In column notation
+$P^{\mathsf T}t_L-t_K\circ u$ is integer valued. Consequently
+\[
+ b_{L,A}(Qy)-b_{K,A}(y)\circ u
+       =(P^{\mathsf T}t_L-t_K\circ u)^{\mathsf T}d_{K,A}y=0
+                      \qquad (y\in\ker d_{K,A}).
+\]
+Here each sum has finite support and the extra subscript records
+the base. This gives naturality on the kernels independently of
+the lifts. Naturality in $A$ follows directly from the formulas.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:presentation}]
+At a discrete level the first isomorphism in
+Proposition~\ref{prop:discrete} identifies the cokernel of $d_A$
+with the cocycle quotient, by right exactness of tensor product.
+Thus the right map of \eqref{eq:main} is onto. If
+$c_A(x)+\delta f=0$, choose $y$ with $d_Ay=x$. Now
+$b_A(y)+f$ is a measurable homomorphism up to a null set.
+The second isomorphism and Lemma~\ref{lem:rectify} give a unique
+$w\in\ker d_A$ with $b_A(w)=b_A(y)+f$.
+Then $y-w$ maps to $(x,f)$, and the same kernel isomorphism gives
+injectivity on the left. The continuous case follows from
+Lemma~\ref{lem:finite}.
+
+The cochain and cocycle spaces commute with the present inverse
+limit. For $L^0$ one may discard one null set for all coordinate
+identities and use the inverse limit on the rest. Convergence in
+measure can be tested in the countably many discrete quotients,
+since agreement at one sufficiently fine level bounds the distance
+in $G$. The uniform version is immediate from the same test.
+
+To lift a compatible family of cocycles choose a preimage $(x,f)$
+at the first level. Having made the choice through $n$, take any
+preimage at $n+1$. Its projection differs from the chosen pair by
+$(d_{A_n}y,-b_{A_n}y)$. Lift the finitely supported $y$ to
+$A_{n+1}^{(J)}$ and subtract its image. This gives a compatible
+pair. For exactness in the middle the unique corrections at
+successive levels are already compatible. This proves
+\eqref{eq:main}.
+
+The open mapping and selection assertions of Section~\ref{sec:model}
+now give the parameter lifts. For a pointwise family subtract the
+chosen $c_G(x)$ and apply Lemma~\ref{lem:transfer} to the remaining
+coboundary. This also proves the isomorphism for pointwise Borel
+cocycles, since each $c_G(x)$ is defined everywhere. A Borel
+choice of primitive on the splitting set follows by taking a Borel
+inverse to the injective map from $\cc/\ker\delta$ onto $\B$ and
+then a Borel section to $\cc$, followed by the same correction.
+\end{proof}
+
+\section{What the discrete quotients miss}\label{sec:inverse}
+
+Write $G=\varprojlim A_n$ as above and put $H_n=\Hom(K,A_n)$.
+This group is countable. Each homomorphism has finite image,
+and its fibers are clopen subsets of a compact second countable
+space. Either cochain topology is discrete on $H_n$. In measure
+this follows because a nonzero homomorphism vanishes on a subgroup
+of measure at most $1/2$. Write $r_n$ for the transition maps
+on these groups and on the cochains. Recall the map
+\[
+ \Delta:\prod_n H_n\longrightarrow\prod_n H_n,\qquad
+             \Delta(h)_n=h_n-r_n h_{n+1}.
+\]
+Its cokernel is $\dlim H_n$. A tower satisfies the
+\emph{Mittag--Leffler condition} if for each $n$ the images of
+$H_j$ in $H_n$ stabilize for large $j$.
+
+\begin{proposition}\label{prop:milnor}
+There is a natural exact sequence
+\begin{equation}\label{eq:milnor}
+ 0\longrightarrow\dlim H_n\longrightarrow \HB(K,G)
+   \xrightarrow{\pi}\varprojlim_n(D\otimes A_n)
+   \longrightarrow 0.
+\end{equation}
+The kernel of $\pi$ is $\overline{\B}/\B$, and it vanishes
+exactly when $(H_n)$ satisfies the Mittag--Leffler condition.
+For profinite $K$ the same statements hold for continuous
+cochains.
+\end{proposition}
+
+\begin{proof}
+The map to the inverse limit on the right is continuous on $\zz$
+by Proposition~\ref{prop:discrete}. It is onto. In the presentation
+\eqref{eq:resolution}, lift the first tensor to a finite vector and
+choose successive lifts. At each step the discrepancy lies in the
+image of $d_{A_n}$ and can be corrected by lifting a finite
+relation, as in the proof of Theorem~\ref{th:presentation}.
+
+A class in the kernel has a cocycle $c$ with primitives $f_n$ in
+every quotient. Then $a_n=f_n-r_n f_{n+1}$ belongs to $H_n$,
+and changing the primitives changes $a$ by an element of
+$\im\Delta$. A primitive in $G$ exists precisely when this
+discrepancy can be made zero. Conversely every sequence $a_n$
+arises. Start with $f_0=0$ and lift $f_n-a_n$ to $f_{n+1}$.
+The defects are compatible, so give a cocycle in $G$.
+These lifts use sections between discrete groups.
+The same sections lift a primitive at a given level to a $G$-valued
+cochain, by iteration. Its defect agrees with $c$ at that level.
+This proves that the preimage of the kernel in $\zz$ is exactly
+$\overline{\B}$.
+
+The last equivalence is the countable case of
+\cite[Lemma 5.7 in the preprint]{BLP}. We recall the argument
+to keep track of its uniformity. Suppose $\Delta$ is onto.
+It is then open. Given $n$, the image under $\Delta$ of
+$\{h:h_n=0\}$ contains all tuples supported in positions
+$k\ge k_0$ for some $k_0>n$. Take a tuple supported just at $k$
+with value $a\in H_k$. In a preimage with $h_n=0$, the tail
+$h_{k+1},h_{k+2},\ldots$ is coherent, and $h_k$ projects to
+zero in $H_n$. Thus the projection of $a=h_k-r_k h_{k+1}$ to
+$H_n$ is the projection of a coherent family, obtained from the
+negative tail. In particular the image in $H_n$ has stabilized
+to the image of $\varprojlim H_j$.
+
+Conversely let $S_n\le H_n$ be the stable images. The maps
+$S_{n+1}\to S_n$ are onto by choosing a common sufficiently late
+stage. On the tower $H_n/S_n$ the image at each fixed level is
+eventually zero. Hence $\Delta h=a$ there is solved by summing
+the images of $a_j$ for $j\ge n$, a finite sum at each $n$.
+Lift the solution arbitrarily. The remaining error belongs to
+$\prod S_n$, where the equation is solved recursively by
+surjectivity.
+\end{proof}
+
+\begin{corollary}\label{cor:connected}
+Splitting is closed exactly when equivalence of cocycles is
+smooth, that is, classifiable by equality of Borel invariants in
+a Polish space. The kernel $\overline{\B}/\B$ depends only on
+$K/K^\circ$, where $K^\circ$ is the identity component.
+For connected $K$ one has
+\[
+              \HB(K,G)\simeq\varprojlim_n(D\otimes A_n).
+\]
+For $K=\T$ the right side is $G$.
+\end{corollary}
+
+\begin{proof}
+Every homomorphism to a discrete group factors through
+$K/K^\circ$. For closed $\B$ the quotient is Polish. Conversely,
+a smooth equivalence is potentially closed, whereas the coset
+relation of a Borel subgroup is potentially closed exactly when
+the subgroup is closed \cite[Proposition 3.1]{Lupini}.
+\end{proof}
+
+The kernel in \eqref{eq:milnor} is intrinsic. To check splitting
+in every discrete quotient it suffices to use $A_n$ for any one
+neighborhood basis, since each quotient by an open subgroup factors
+through some $A_n$. We shall also use that each term $D\otimes A_n$
+is a quotient of the inverse limit on the right, by right exactness
+of tensor product and surjectivity of the transitions.
+
+\section{The \texorpdfstring{$p$}{p}-adic integers}\label{sec:padic}
+
+A recurrence in a discrete quotient may have a nonzero last
+term even when it can be continued by zeros after a few more
+steps. In $\Z/p^2$ the term $1$ becomes $p$, then $0$, under
+successive multiplications by $p$. Localization records exactly
+whether the tail dies out.
+
+\begin{proof}[Proof of Theorem~\ref{th:local}]
+Index from $0$. The character group of $\Z_p$ is $C_{p^\infty}$.
+Its generators $1/p^{j+1}+\Z$ have relations $p e_0$ and
+$p e_{j+1}-e_j$ for $j\ge0$. These form a free basis of the
+relation group, as is seen by first working with a finite initial
+segment. Thus
+\[
+          (d_Gy)_j=p y_j-y_{j+1}.
+\]
+On $c_0(\N,G)$ consider the continuous homomorphism
+\begin{equation}\label{eq:w}
+       W(x)=\sum_{j\ge0}\frac{x_j}{p^{j+1}}\in L_p(G).
+\end{equation}
+Fractions are taken after projection to each $A_n$, where only
+finitely many terms survive. Telescoping gives
+$W(d_G y)=\eta(y_0)$.
+
+The map $W$ is onto. At the first level choose a single fraction
+representing the prescribed element, with positive denominator
+exponent. Place a lift of the numerator in the corresponding
+coordinate. At the next level the remaining discrepancy is a
+fraction $a/p^r$ whose projection to the previous localization
+vanishes. After multiplying numerator and denominator by a power
+of $p$, the numerator projects to zero already in the previous
+discrete group. Increase the exponent further, if necessary, so
+that it exceeds all preceding exponents. Lift the numerator to
+$G$ and place it at this new coordinate. Continuing gives a null
+family and the required value. Making the decisions from fixed
+lists at the discrete levels gives a continuous section. Indeed,
+agreement of the targets through level $n$ gives identical initial
+choices and all later entries vanish at level $n$.
+
+To solve $d_G y=x$ with $y_0=g$ we must put
+\begin{equation}\label{eq:rec}
+     y_N=p^N g-\sum_{j<N}p^{N-1-j}x_j.
+\end{equation}
+Fix a level and take $N$ beyond the support of $x$ there.
+The subsequent values are $p^k y_N$, $k\ge0$. They are eventually
+zero at that level precisely when $y_N$ vanishes after localization.
+By \eqref{eq:rec} this is equality of $W(x)$ and $\eta(g)$
+at the chosen level. This proves
+\[
+                 \im d_G=W^{-1}(\eta(G)).
+\]
+The same calculation with $x=0$ gives the asserted kernel of $\eta$.
+Changing the discrete presentation of $G$ leaves $L_p(G)$
+canonically unchanged by cofinality of neighborhood bases.
+Every continuous homomorphism between prodiscrete coefficient
+groups induces compatible maps through these discrete quotients.
+The construction \eqref{eq:w} commutes with them.
+
+By Theorem~\ref{th:presentation} this identifies the two quotients.
+For every discrete $A_n$, the same argument gives
+$A_n[1/p]/\im(A_n)$. Thus a class splits at all levels exactly
+when its representative in $L_p(G)$ belongs to
+$\overline{\eta(G)}$, since $G\to A_n$ is onto.
+The section of $W$ and \eqref{eq:carry} give a continuous map
+from $L_p(G)$ to continuous cocycles. Theorem~\ref{th:presentation}
+gives the Borel comparisons. We give the continuous map in the
+opposite direction explicitly.
+\end{proof}
+
+\subsection{Computing the invariant from a cocycle}
+Let $c$ be a continuous cocycle. At level $n$ its projection
+$c_n$ factors through $(\Z/p^m)^2$ for some $m\ge1$ by compactness.
+Set
+\begin{equation}\label{eq:direct}
+         w_n(c)=\frac{1}{p^m}\sum_{a=0}^{p^m-1} c_n(a,1)
+                \quad\text{in } A_n[1/p].
+\end{equation}
+Increasing $m$ repeats the sum and multiplies the denominator by
+the same factor, giving independence and compatibility. The map is
+continuous since $c_n$ is locally constant as a function of $c$ in
+the uniform topology. On a coboundary the sum telescopes to
+$p^m f_n(1)$, choosing $m$ large enough for the primitive too.
+The lift of the $j$th character at a $p$-adic integer $a$ is
+$(a\bmod p^{j+1})/p^{j+1}$. Its carry on adding $1$ occurs
+$p^{m-j-1}$ times in the sum for $m\ge j+1$. Thus
+$w(c_G(x))=W(x)$, and \eqref{eq:direct} is the promised comparison.
+
+\begin{corollary}\label{cor:torsion}
+The $p$-adic splitting problem has the same ordinary Borel class
+as $\eta(G)$ in $L_p(G)$ for continuous cocycles. It is closed
+if and only if the images of $A_j[p^\infty]$ in each $A_n$ stabilize
+as $j$ increases. All extensions split if and only if this holds
+and every $A_n/A_n[p^\infty]$ is $p$-divisible.
+\end{corollary}
+\begin{proof}
+The comparisons above are continuous in both directions.
+A continuous homomorphism $\Z_p\to A_n$ is determined by the
+image of $1$, and this image can be any element killed by a power
+of $p$. Apply Proposition~\ref{prop:milnor} and the discrete
+calculation. Localization kills exactly $A_n[p^\infty]$.
+\end{proof}
+
+\section{Which profinite groups test splitting?}\label{sec:universal}
+
+We first prove the implication that does not require a test
+object. The difficulty is to divide an infinite family with
+unrelated orders of division.
+
+\begin{lemma}\label{lem:null}
+Suppose $G$ satisfies (3) of Theorem~\ref{th:test}. For every
+null family $x_i$ in $G$ and positive integers $m_i$, indexed by
+an at most countable set, there is a null family $z_i$ with
+$m_i z_i=x_i$. Consequently $\HB(P,G)=0$ for every metrizable
+profinite abelian group $P$.
+\end{lemma}
+\begin{proof}
+For a finite family use divisibility. Otherwise enumerate the
+indices from $1$. Take a decreasing neighborhood basis of open
+subgroups $U_n$, with $U_0=G$. Choose decreasing open subgroups
+$V_n$ with $V_0=G$ and
+\[
+                      V_n\subseteq\bigcap_{m\ge1} mU_n.
+\]
+For each $i$ take the largest $n\le i$ with $x_i\in V_n$.
+These $n$ tend to infinity. Choose $z_i$ in the corresponding
+$U_n$.
+
+In \eqref{eq:resolution} for $P$, the dual is torsion. Take $m_i$
+to be the order of $\chi_i$. For each $i$ choose a finite vector
+$v_i\in\Z^{(J)}$ satisfying $d v_i=m_i e_i$, where $e_i$ is the
+$i$th basis vector. Apply the first assertion to any $x\in c_0(I,G)$.
+Then
+\[
+                y=\sum_i v_i z_i\in c_0(J,G),\qquad d_G y=x.
+\]
+Indeed, modulo every open subgroup the sum is finite and each
+summand has finite support. Now apply \eqref{eq:answer}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:test}, sufficiency of the factor condition]
+Suppose $P_*$ has the stated cyclic factors and $\HB(P_*,G)=0$.
+Pullback along a projection onto a factor has a left inverse,
+given by restriction. In particular $G/MG=0$ for each order $M$
+of a cyclic factor, by \eqref{eq:answer} with the one-generator
+presentation. Thus $G$ is divisible.
+
+Write $U_n=\ker(G\to A_n)$ for a decreasing neighborhood basis.
+Fix $n$. By Proposition~\ref{prop:milnor} there is a $k\ge n$
+such that every homomorphism $P_*\to A_k$, when projected to
+$A_n$, lifts to a homomorphism $P_*\to G$. Indeed, at $n$ the
+stable image is the image of the inverse limit. Crucially, this
+one $k$ works for all cyclic factors.
+
+Take $x\in U_k$ and $m\ge1$. Choose a cyclic factor of order
+$M$ divisible by $m$, and $y\in G$ with $My=x$. Modulo $U_k$
+the image of $y$ is killed by $M$. Sending the generator of the
+factor to this image and killing its complement defines a map
+$P_*\to A_k$. Evaluate a lift at level $n$ on the same generator.
+This gives $z\in G$ with $Mz=0$ and $y-z\in U_n$. Hence
+\[
+               x=M(y-z)=m\big((M/m)(y-z)\big)\in mU_n.
+\]
+This proves (3), taking $V=U_k$ for any open subgroup containing
+$U_n$. Lemma~\ref{lem:null} gives (1), which implies vanishing
+on $P_*$. The product in (2) has the required factors.
+\end{proof}
+
+The necessity of the factor condition will follow from the
+comparison theorem in the next section. For example, the
+difference between a quotient and a factor is already visible in
+$\Z_p$. Multiplication by $p$ is injective there, and so there is
+no nonzero torsion element that could generate a finite factor.
+
+\subsection{The distinction from injectivity}
+
+Divisible open subgroups provide coherent roots of all orders
+within a fixed neighborhood. In the proof of Lemma~\ref{lem:null}
+we needed one root at a time. The distinction is strict.
+
+\begin{proposition}\label{prop:strict}
+There is a prodiscrete group $G$ satisfying Theorem~\ref{th:test}(3)
+with an open subgroup containing no nonzero divisible subgroup.
+In particular, vanishing on all profinite abelian groups is strictly
+weaker than injectivity among non-Archimedean abelian Polish groups.
+\end{proposition}
+\begin{proof}
+Fix a prime $p$. Put $B_t=0$ for integers $t\le0$ and
+$B_1=\Z/p$. From the countable abelian $p$-group $B_r$ form
+$B_{r+1}$ by adjoining independent formal roots $e_{a,k}$ for
+$a\in B_r$, $k\ge1$, subject to
+\[
+                         p^k e_{a,k}=a .
+\]
+More precisely take the direct sum of $B_r$ and the free abelian
+group on the new symbols, modulo the subgroup generated by the
+displayed relations. Comparison of free coordinates gives injectivity
+on $B_r$, and $B_{r+1}/B_r$ is a direct sum of finite cyclic groups.
+Such a sum has no nonzero divisible subgroup, as is seen by projecting
+to one coordinate at a time. Induction gives the same property for
+every $B_r$. On the other hand $L=\bigcup_r B_r$ is divisible.
+Multiplication by any integer prime to $p$ is an automorphism of
+each of these $p$-groups.
+
+Define a subgroup of $L^{\N_{>0}}$ and a topology on it by
+\begin{align*}
+ G&=\{x:\text{for each }n\ge0,\ x_i\in B_{i-n}
+                       \text{ for all sufficiently large }i\},\\
+ U_n&=\{x:x_i\in B_{i-n}\text{ for every }i\}\qquad(n\ge0).
+\end{align*}
+Use the $U_n$ as a neighborhood basis. Projection identifies
+$G/U_n$ with $\bigoplus_i L/B_{i-n}$, since every finite vector
+lifts. The inverse limit of these countable groups is exactly
+$G$. Indeed, the $i$th coordinate of a compatible sequence is
+fixed in $L$ from stage $i$ on, and finite support at each stage
+gives the defining condition. This proves Polishness.
+
+Given an integer $m\ge1$, choose an $m$th root of each nonzero
+$a\in L$ in $B_{r+1}$, where $r$ is least with $a\in B_r$.
+Use zero at zero. Applying this rule coordinatewise sends $G$
+into $G$ by using the condition at $n+1$ for the conclusion at
+$n$. It also sends $U_{n+1}$ into $U_n$. This proves divisibility
+and the uniform condition. Yet every divisible subgroup of $U_0$
+has zero projection into every $B_i$. Every $U_n$ is nonzero,
+so \cite[Theorem 4.18]{CCL} proves the last assertion.
+\end{proof}
+
+\section{Comparing two compact bases}\label{sec:profiles}
+
+For closedness, a missing cyclic summand removes one lifting test.
+For vanishing, division by $p^r$ in a small neighborhood can be
+iterated to give division by $p^{2r}$ in the original neighborhood.
+The number of iterations must work at all primes. We prove these
+two assertions and construct towers that detect the failure of
+each comparison.
+
+\subsection{The gaps between cyclic factors}
+Fix a prime $p$ and let $D_p$ be the $p$-primary torsion subgroup
+of $D=\widehat K$. Thus $p\in\mathcal U(K)$ precisely when $D_p$
+has unbounded exponent. Write $D[p^r]$ for the subgroup killed
+by $p^r$, including $D[1]=0$. The finite summands in question can be detected inside $D_p$
+even if $D$ has elements of infinite order. Indeed,
+$p^rD\cap D_p=p^rD_p$, since $p^r y\in D_p$ implies $y\in D_p$.
+
+\begin{lemma}\label{lem:gap}
+For $r\ge1$,
+\begin{equation}\label{eq:witness}
+ r\in S_p(K)\quad\Longleftrightarrow\quad
+ \exists\,x\in D[p^r]\quad p^{r-1}x\notin p^rD_p.
+\end{equation}
+Moreover $p^kD_p=p^{k+1}D_p$ exactly when $h_p(K)\le k$.
+If $0\le a\le r\le b$ and no integer strictly between $a$ and
+$b$ belongs to $S_p(K)$, then for $r<b$ one has
+\begin{equation}\label{eq:missing}
+             D[p^r]=p^{b-r}D[p^b]+D[p^a].
+\end{equation}
+\end{lemma}
+\begin{proof}
+A cyclic summand gives the witness by taking a generator. Conversely
+a witness has order $p^r$ even in $D/p^rD$. Send its image to
+$1/p^r+\Z$ and extend this character to the quotient by divisibility
+of $\Q/\Z$. The extended character takes values in the group of
+order $p^r$. Pulling back gives a retraction onto $\langle x\rangle$,
+after identifying the two cyclic groups. Apply duality.
+
+A summand of order $p^r$ with $r>k$ witnesses
+$p^kD_p\ne p^{k+1}D_p$. In the converse direction choose $x$ of
+least order $p^r$ with $p^k x\notin p^{k+1}D_p$. Then $r>k$.
+If $p^{r-1}x=p^r y$, the element $x-py$ would still witness the
+inequality at $k$ and have smaller order. Thus \eqref{eq:witness}
+applies.
+
+If $s$ is missing, every $x\in D[p^s]$ satisfies
+$p^{s-1}x=p^s y$ for some $y$. Necessarily $p^{s+1}y=0$.
+Hence
+\[
+                  D[p^s]=pD[p^{s+1}]+D[p^{s-1}].
+\]
+Starting at $s=a+1$ and successively substituting the formula
+for the lower term gives
+$D[p^s]=pD[p^{s+1}]+D[p^a]$ for $a<s<b$.
+Indeed, $pD[p^s]\subseteq pD[p^{s+1}]$. Iteration gives
+\eqref{eq:missing}, with the reverse inclusion following from
+the orders.
+\end{proof}
+
+\subsection{A uniform lifting criterion}
+Write $\pi_n:G\to A_n$ and $\pi_{kn}:A_k\to A_n$ for the
+quotient maps when $k\ge n$. Use the notation
+\[
+  G\langle p^r\rangle=G[p^r]\quad (1\le r<\infty),\qquad
+  G\langle p^\infty\rangle=\{g:p^j g\longrightarrow 0\}.
+\]
+For a discrete group the latter is its $p$-primary torsion.
+These are precisely the possible images of $1$ under maps from
+$\Z/p^r$ and $\Z_p$, respectively. In the second case this follows
+by extending through the discrete quotients.
+
+\begin{proposition}\label{prop:lift}
+The subgroup $\B(K,G)$ is closed exactly when
+for every $n$ there is a $k\ge n$ such that
+\begin{equation}\label{eq:lift}
+       \pi_{kn}\big(A_k\langle p^r\rangle\big)
+               \subseteq \pi_n\big(G\langle p^r\rangle\big)
+\end{equation}
+simultaneously for all $r\in S_p(K)$ and all primes $p$, including
+$r=\infty$ at the primes $p\in\mathcal U(K)$.
+\end{proposition}
+\begin{proof}
+Suppose $\B$ is closed. Fix $n$ and take a common $k$ from the
+stable-image argument of Proposition~\ref{prop:milnor}. Evaluating
+a lift on a cyclic factor proves \eqref{eq:lift} for every finite
+index in the statement. For $p\in\mathcal U(K)$ with $h_p(K)$
+infinite this already gives the infinite index, since each element
+of $A_k\langle p^\infty\rangle$ has finite order. If $h=h_p(K)$
+is finite, then $p^hD_p$ is nonzero and divisible by
+Lemma~\ref{lem:gap}. It contains a copy of $C_{p^\infty}$ by
+successively taking $p$th roots of an element of order $p$.
+This copy splits off $D$ by divisibility. Thus $K$ has a direct
+factor $\Z_p$, and evaluation of a lift on $1$ proves the assertion.
+
+Conversely we must lift to $G$, after projection to $A_n$, every
+homomorphism $K\to A_k$. Its image is finite. Decompose the image
+into cyclic primary factors. For one such factor the map has the form
+\[
+            u\longmapsto [x(u)]_r\,v,\qquad
+             x\in D[p^r],\quad v\in A_k[p^r],
+\]
+where $[x(u)]_r$ means the residue modulo $p^r$ whose quotient by
+$p^r$ represents $x(u)$ in $\T$. If $r\in S_p(K)$, use
+\eqref{eq:lift} on $v$ and keep the character.
+
+Otherwise let $a$ be the largest element of $S_p(K)$ below $r$,
+or zero if none exists. If there is a least $b\in S_p(K)$ above
+$r$, write $x=p^{b-r}y+z$ by \eqref{eq:missing}. The map is the sum
+\[
+             [y(u)]_b\,v+[z(u)]_a\,p^{r-a}v
+\]
+with the last term omitted for $a=0$. Each term now lifts by
+\eqref{eq:lift}. This is why a missing exponent requires no test.
+
+If there is no such $b$, the group $p^aD_p$ is divisible. We have
+$D_p=p^aD_p+D[p^a]$, since we can divide $p^a x$ by $p^a$ inside
+$p^aD_p$. Decompose $x$ accordingly. The second part is treated
+as before. A nonzero first part forces $p\in\mathcal U(K)$.
+It admits a compatible tower of $p$th roots in $p^aD_p$, which
+defines a continuous map $K\to\Z_p$ lifting its residue modulo
+$p^r$. Compose with the map $\Z_p\to G$ supplied by
+\eqref{eq:lift} at infinity for $v$. This gives a lift of the
+first part. Adding the finitely many lifts proves the stable-image
+condition and hence closedness.
+\end{proof}
+
+\subsection{The effect of an identity component}
+
+Suppose $K^\circ\ne0$. Restriction of characters identifies
+$F=D/\operatorname{tor}D$ with $\widehat{K^\circ}$, since characters
+trivial on $K^\circ$ are exactly the finite-order characters.
+By duality
+\[
+               \mathcal E(K)=\{p:F=pF\}.
+\]
+For example, the solenoid with dual $\Z[1/p]$ has
+$\mathcal E=\{p\}$, and the circle has $\mathcal E=\varnothing$.
+
+\begin{lemma}\label{lem:torsiontest}
+If $K^\circ\ne0$, then $D\otimes A=0$ for a discrete abelian
+group $A$ exactly under the following conditions.
+\begin{enumerate}
+\item $A$ is torsion, supported on the primes in $\mathcal E(K)$.
+\item $A$ is $p$-divisible for every $p$ with $h_p(K)>0$.
+\end{enumerate}
+For a tower of torsion groups with surjective transitions, all
+the infinite tests in \eqref{eq:lift} hold with $k=n$.
+\end{lemma}
+\begin{proof}
+Suppose $D\otimes A=0$. Then $F\otimes A=0$. Tensoring further
+with $\Q$ shows $A$ is torsion, since $F$ is nonzero torsion-free.
+If $\Z/p$ embeds in $A$, then $F/pF$ embeds in $F\otimes A$.
+Indeed, a torsion-free group is flat over $\Z$, being a directed
+union of finitely generated free subgroups. A cyclic summand of
+order $p^r$ in $D$ forces $A/p^r A=0$.
+
+Conversely $F\otimes A=0$ by the first condition, since each
+element of $A$ is killed by an integer acting surjectively on $F$.
+At each $p$, either $D_p$ is divisible by Lemma~\ref{lem:gap},
+or $A$ is $p$-divisible by the second condition. Thus
+$\operatorname{tor}D\otimes A=0$, and right exactness proves
+the criterion. Finally, in a tower of torsion groups surjectivity
+persists on each primary component by taking primary parts of
+lifts. Lifting successively in one such component gives a
+coherent family whose powers under $p$ tend to zero.
+\end{proof}
+
+\subsection{Proof of the comparison theorem}
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{th:comparison}]
+Restricting the tests in Proposition~\ref{prop:lift} gives part (1).
+For parts (2) and (3) suppose $\HB(K,G)=0$. We first treat the
+finite tests at the primes in $\mathcal E(K)$, which include all
+primes in part (2). Fix an open subgroup $U\le G$. As in
+the proof of Theorem~\ref{th:test}, restriction to a cyclic
+factor gives $G=pG$ whenever $h_p(K)>0$, and the finite tests in
+\eqref{eq:lift} give a single open subgroup $V\le U$ such that
+\[
+              V\subseteq p^r U
+              \qquad (r\in S_p(K),\ p\text{ prime}).
+\]
+In detail, given $x\in V$ divide by $p^r$ in $G$ and correct the
+quotient by a $p^r$-torsion element using \eqref{eq:lift}. One
+takes $V=\ker\pi_k$ with $n$ chosen so that $\ker\pi_n\subseteq U$.
+
+Iterate this choice of smaller subgroup $c$ times. The resulting
+$W$ satisfies $W\subseteq p^{cr}U$ for every indicated $p,r$.
+For $p\in\mathcal E(K)$ and $s\in S_p(L)$ choose $r\in S_p(K)$
+with $s\le cr$.
+Then $W\subseteq p^s U$. With $U=\ker\pi_n$ and
+$\ker\pi_j\subseteq W$ this implies \eqref{eq:lift} for $s$.
+Indeed, lift an element of $A_j[p^s]$ to $y\in G$. Write
+$p^s y=p^s u$ with $u\in U$, so $y-u$ is a torsion lift at
+stage $n$.
+
+In part (3), Lemma~\ref{lem:torsiontest} shows that each $A_n$ is
+torsion with support in $\mathcal E(K)\subseteq\mathcal E(L)$.
+The finite tests outside $\mathcal E(K)$ are vacuous. All
+infinite tests hold at every prime by the last assertion of
+Lemma~\ref{lem:torsiontest}. For $h_p(L)>0$ within $\mathcal E(K)$
+we have $h_p(K)>0$ and hence $A_n=pA_n$. Outside that set
+multiplication by $p$ is already an automorphism. The same lemma
+applied to $L$ gives zero tensors when $L^\circ\ne0$. When $L$
+is profinite, use only the primary-part argument of that lemma.
+This gives vanishing by Proposition~\ref{prop:milnor}.
+
+In part (2) the infinite tests for $L$ follow from those for $K$,
+increasing $j$ if needed. Thus $\B(L,G)$ is closed.
+It remains to check the tensors in \eqref{eq:milnor}. For a prime
+with $h_p(L)>0$, every $A_n$ is $p$-divisible and
+$(\widehat L)_p\otimes A_n=0$, where $(\widehat L)_p$ denotes the
+$p$-primary part of $\widehat L$. For $h_p(L)=0$ this part is
+divisible by Lemma~\ref{lem:gap}. If it is nonzero, then
+$p\in\mathcal U(L)$. When $h_p(K)>0$ the previous argument
+applies. Otherwise $D_p$ is nonzero divisible and has a Prüfer
+summand. Since $D\otimes A_n=0$, we get
+$C_{p^\infty}\otimes A_n=0$. The same holds for any divisible
+$p$-group in place of $C_{p^\infty}$, as every element belongs
+to the image of a homomorphism from this group by successive
+division. Adding the primary parts gives $\widehat L\otimes A_n=0$.
+Proposition~\ref{prop:milnor} finishes the proof.
+\end{proof}
+
+The following examples detect the possible failures. In each
+case the kernel $G$ is the inverse limit of the indicated countable
+discrete groups with surjective maps. To compare closedness we
+compute the images of the homomorphism groups at a fixed level.
+When using a tower to test vanishing we shall also check the
+tensor terms for $K$.
+
+\begin{proof}[Proof of necessity in Theorem~\ref{th:comparison}]
+\emph{The identity component.}
+If $K$ is profinite and $L^\circ\ne0$, the discrete coefficient
+group $\Q$ gives vanishing for $K$ and a nonzero rational vector
+space for $L$. In part (3) take $p\in\mathcal E(K)$ outside
+$\mathcal E(L)$, if such a prime exists. The discrete coefficient
+group $C_{p^\infty}$ separates the two tests by
+Lemma~\ref{lem:torsiontest}.
+
+\emph{Unbounded orders.}
+For a fixed prime $p$, take
+\[
+             A_n=\bigoplus_{1\le i\le n}\Q
+                      \ \oplus\!
+                  \bigoplus_{i>n} C_{p^\infty}\qquad(n\ge0).
+\]
+The map from $n+1$ to $n$ is the identity through coordinate $n$.
+At $n+1$ take the quotient map from $\Q$ to $\Q/\Z$ followed by
+projection to the $p$-part. Further out multiply by $p$.
+A continuous homomorphism $K\to A_n$ has finite image, so
+its projection to each rational coordinate is zero. Identifying
+$\Hom(K,C_{p^\infty})$ with $D_p$, we see that the image at
+level $n$ from stage $j\ge n$ is precisely
+\[
+                      \bigoplus_{i>j}p^{j-n}D_p .
+\]
+It stabilizes exactly when $D_p$ has bounded exponent. Indeed,
+if the exponent is unbounded, at each step a nonzero coordinate
+is lost. The groups $A_n$ are divisible, so the tensors vanish
+for profinite bases. This proves the necessity of
+$\mathcal U(L)\subseteq\mathcal U(K)$ in parts (1) and (2).
+
+\emph{A missing cyclic summand.}
+To test a particular $r\ge1$ put
+\[
+  B=\Z/p^r,\qquad A=\Z/p^{r+1}\oplus\Z/p^{r-1},\qquad
+                  q(u,v)=u+pv\pmod{p^r}.
+\]
+For $r=1$ the last summand is trivial. Use $A$ through coordinate
+$n$ and $B$ thereafter in a countable direct sum. The transition
+is $q$ at $n+1$ and the identity elsewhere. The induced map
+on homomorphisms at that coordinate has image
+\[
+          pD[p^{r+1}]+D[p^{r-1}]\ \subseteq\ D[p^r].
+\]
+Equality holds exactly when $r\notin S_p(K)$ by
+\eqref{eq:witness} and its proof. If equality fails, at every
+stage a fresh coordinate acquires the same proper restriction.
+If equality holds, every transition on homomorphisms is onto.
+This proves necessity in part (1).
+
+\emph{A uniform bound.}
+In parts (2) and (3), if $h_p(K)=0<h_p(L)$ for some
+$p\in\mathcal E(K)$, take $G=\Z/p$. The discrete
+calculation gives zero for $K$ and a nonzero group for $L$, by
+Lemma~\ref{lem:gap}. For the other finite heights put
+$I=\{p\in\mathcal E(K):0<h_p(K)<\infty\}$. At all stages take the same group
+and the same transition
+\[
+                 A=\bigoplus_{p\in I} C_{p^\infty},
+          \qquad (r x)_p=p^{h_p(K)}x_p .
+\]
+For $K$ the tensors vanish by divisibility when $K$ is profinite
+and by Lemma~\ref{lem:torsiontest} otherwise. The image after $j$ transitions on
+homomorphisms from $K$ is $\bigoplus_{p\in I}p^{j h_p(K)}D_p$.
+It stabilizes after one transition. For $L$ stabilization after
+$j$ transitions is equivalent to
+$h_p(L)\le j h_p(K)$ for every $p\in I$. Indeed, equality of
+the images after $j$ and $j+1$ forces equality after just one
+further multiplication by $p$ in each coordinate, so that
+Lemma~\ref{lem:gap} applies. This is exactly the required uniform
+bound, since the remaining primes have already been dealt with
+or have $h_p(K)=\infty$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:test}]
+Apply Theorem~\ref{th:comparison}(2) with
+$L=\prod_{m\ge2}\Z/m$. It requires $h_p(P_*)=\infty$ for every
+prime. This condition also implies $\mathcal U(P_*)$ contains
+every prime. The direct factors of prime power orders can be
+combined across distinct primes by taking the corresponding
+summands in the primary decomposition of the dual. This gives
+exactly the factor condition of Theorem~\ref{th:test}.
+\end{proof}
+
+For comparison, closedness on a single profinite base tests
+closedness on every compact base precisely when all prime power
+orders occur as direct factors. The group
+$\prod_{p,j\ge1}\Z/p^{2j}$, with $p$ ranging over primes, tests
+universal vanishing and misses every odd exponent in the
+closedness test.
+
+\section{Passing Borel classes through a presentation}\label{sec:spectrum}
+
+Even when $K$ is profinite, the ambient $L^0$ space of cochains
+may have no useful open subgroups. The parameter space in
+\eqref{eq:main} separates off a group of null sequences where the
+non-Archimedean subgroup theorem applies. To do this without
+changing the exact class of the splitting problem, we need the
+following observation.
+
+\begin{lemma}\label{lem:open}
+Let $q:X\to Y$ be a continuous open surjection of Polish spaces.
+For $\Gam$ any of $\Sig\alpha,\Pie\alpha,\Dif\alpha$ or their
+duals, $1\le\alpha<\omega_1$, one has
+\[
+          S\in\Gam(Y)\quad\Longleftrightarrow\quad
+                              q^{-1}(S)\in\Gam(X).
+\]
+In the reverse direction it suffices that some $A\in\Gam(X)$
+agree with $q^{-1}(S)$ on a comeager subset of each fiber.
+\end{lemma}
+\begin{proof}
+Only the reverse implication needs proof. For open $U\subseteq X$
+write $M_U(A)$ for the set of $y$ such that $A$ is nonmeager
+in $U\cap q^{-1}(y)$, and put $C_U(A)=Y\setminus M_U(X\setminus A)$.
+For open $A$ one has $M_U(A)=q(U\cap A)$, since each nonempty
+open part of a fiber is a Baire space. By induction $M_U$
+preserves additive classes and $C_U$ preserves multiplicative
+classes. Indeed, if $A=\bigcup_j A_j$ with $A_j\in\Pie{\beta_j}$
+and $\beta_j<\alpha$, then
+\[
+ M_U(A)=\bigcup_j\ \bigcup_{V\subseteq U}
+                       \big(q(V)\cap C_V(A_j)\big)
+\]
+where $V$ ranges over a countable open basis. Here a nonmeager
+Borel subset of an open part of a fiber is comeager on a smaller
+nonempty open part. The right side belongs to $\Sig\alpha$.
+Taking complements gives the other induction step.
+
+Under the fiber hypothesis $S=M_X(A)=C_X(A)$. If
+$A=E\cap F$ with $E\in\Sig\alpha$ and $F\in\Pie\alpha$, then
+\[
+                       S=M_X(E)\cap C_X(F).
+\]
+Indeed, on a fiber where $F$ is comeager, its intersection with
+a nonmeager $E$ is nonmeager. This treats differences of two
+multiplicative sets. Complementation treats the dual.
+\end{proof}
+
+\begin{proposition}\label{prop:complexity}
+For each class in Lemma~\ref{lem:open} the following conditions
+are equivalent.
+\begin{enumerate}
+\item $\B(K,G)$ belongs to that class in $\zz(K,G)$.
+\item $d_G c_0(J,G)$ belongs to that class in $c_0(I,G)$.
+\item Equivalence modulo $\B(K,G)$ is potentially in that class.
+\end{enumerate}
+For profinite $K$, the continuous versions of (1) and (3) are
+equivalent to the same conditions.
+\end{proposition}
+
+\begin{proof}
+The surjection in \eqref{eq:main} is open and takes the inverse
+image of $\B$ to the condition $x\in d_G c_0(J,G)$ on the first
+coordinate. Apply the lemma to this surjection and to the projection
+onto the first coordinate. The continuous version is identical.
+
+We include the potential-class argument of
+\cite[Proposition 3.1]{Lupini} to cover complements of differences
+as well. Potential membership means membership after a Polish
+refinement of the topology of the underlying space with the same
+Borel sets. In the original topology the relation is already a
+continuous preimage of the subgroup under subtraction. Conversely,
+suppose that the relation on the Polish group $X$ has the desired
+class in such a refinement. The identity into the refinement is
+continuous on a comeager subspace $C$ of $X$. The restriction of
+the relation to $C^2$ therefore agrees there with a set in the
+given class on $X^2$, by relativization. Pull this set back by
+$(h,x)\mapsto(x,x+h)$. On each fiber over $h$ it agrees with the
+test $h\in\B$ on the comeager set $C\cap(C-h)$. The last assertion
+of Lemma~\ref{lem:open} applies.
+\end{proof}
+
+The image in (2) is a Polishable subgroup. Its intrinsic topology
+is that of $c_0(J,G)/\ker d_G$, which is non-Archimedean since
+quotient maps of topological groups are open. Theorems 1.1 and
+1.2 of \cite{Lupini} therefore give the upper bound
+\eqref{eq:list} whenever $\B$ is nonclosed. Connected bases
+were treated in Corollary~\ref{cor:connected}.
+
+The joint Borel family $c_G(x)$ is also a witness for the sharp
+potential lower bounds among pointwise Borel families. Its
+equivalence relation is the coset relation of the image in (2).
+Every jointly Borel family maps Borelly to $\zz$, so that one
+may refine the parameter topology to make this map continuous.
+The comparison in Theorem~\ref{th:presentation} guarantees agreement
+of pointwise and measurable equivalence throughout.
+
+\section{Realizing a splitting problem by lifting characters}\label{sec:realization}
+
+We now construct the groups in Theorem~\ref{th:spectrum}. The
+basic example asks whether a sequence of characters is finitely
+supported. More generally, we shall ask whether the sequence takes
+its values in a fixed subgroup with a finer topology. Compactness
+lets us turn continuity for that topology into a condition on the
+characters themselves.
+
+\subsection{A kernel with prescribed lifting obstruction}
+Put $C=\Q/\Z$ with the discrete topology, and let $I$ be a
+countably infinite set. Set $V=C^I$ and let
+$\rho:\Q^I\to V$ be coordinatewise reduction, with $\Q$ also
+discrete. Suppose $H$ is a subgroup of $V$ containing $C^{(I)}$,
+with a Polish group topology making inclusion continuous. Assume
+that in this topology $H$ is a product of countable discrete
+divisible groups. Define
+\begin{equation}\label{eq:kernel}
+  E=H\times\Q^I,\qquad q(h,u)=\rho(u)-h,\qquad G_H=\ker q.
+\end{equation}
+The sign gives $G_H$ the description of rational sequences $u$
+whose residues belong to $H$, keeping track of the topology on
+those residues.
+
+\begin{proposition}\label{prop:pull}
+The group $G_H$ is prodiscrete and has no nonzero compact subgroup.
+Every quotient by an open subgroup is divisible. With
+$T$ the torsion subgroup of $\Chr$, identify $\Hom(K,V)$ with
+$T^I$ and let $H_K$ be the image of $\Hom(K,H)$ in $T^I$.
+Then
+\begin{equation}\label{eq:quot}
+           \overline{\B(K,G_H)}/\B(K,G_H)
+                           \ \cong\ T^I/H_K .
+\end{equation}
+Moreover $\B(K,G_H)$ in its closure belongs to exactly the same
+classes of Lemma~\ref{lem:open} as $H_K$ in $T^I$.
+\end{proposition}
+\begin{proof}
+The kernel is closed in $E$. Projection to $\Q^I$ is injective
+on it, and a compact subgroup projects trivially to each rational
+coordinate. Let $F\subset I$ be finite. A neighborhood basis
+in $G_H$ consists of pairs $(h,u)$ with $h\in U$ and $u|_F=0$,
+where $U$ is an open subgroup of $H$ vanishing on $F$.
+Projection $H\to C^F$ splits by extension by zero. Denote its
+kernel by $H_F$ and its section by $s$. The quotient for this
+neighborhood is
+\[
+          \Q^F\times (H_F/U),\qquad
+ (h,u)\longmapsto (u|_F,h-s(h|_F)+U).
+\]
+Indeed, any prescribed pair lifts by first choosing $h$ and then
+lifting its remaining residues. The summand $H_F$ of $H$ is
+divisible, proving the assertion also for larger open subgroups.
+
+Continuous homomorphisms from $K$ to $C$ have finite image. Thus
+they are exactly the finite-order characters, using the natural
+inclusion of $C$ into $\T$. In $\cc(K,V)$ the subgroup
+$\Hom(K,V)$ is closed with the product topology of $T^I$, with
+$T$ discrete. This follows coordinatewise from Lemma~\ref{lem:rectify}
+and the measure bound of Section~\ref{sec:inverse}.
+Consider the closed Polish subgroup
+\[
+           X=\{f\in\cc(K,E):qf\in\Hom(K,V)\}.
+\]
+The projection $q_*:X\to T^I$ is continuous and onto. Use
+a section of $\rho$ choosing a rational representative for each
+residue separately. Hence $q_*$ is open. The defect of $f\in X$
+takes values in $G_H$ almost everywhere and depends continuously
+on $f$ as an element of $\zz(K,G_H)$.
+
+For $f\in X$ one has
+\begin{equation}\label{eq:pull}
+             \delta f\in\B(K,G_H)
+                  \quad\Longleftrightarrow\quad q_* f\in H_K.
+\end{equation}
+Indeed, if $\delta f=\delta b$ with $b$ valued in $G_H$, then
+$f-b$ agrees almost everywhere with a continuous homomorphism
+into $E$. Its rational coordinates vanish by compactness.
+Conversely, if $q_* f$ lifts to a homomorphism into $H$, subtract
+the negative of that lift in the first coordinate of $E$ to get
+a $G_H$-valued primitive.
+
+The subgroup $H_K$ is dense in $T^I$, since it contains the
+finitely supported vectors. Each finite vector defines a continuous
+map into $H$ by the finite-coordinate section. Openness of $q_*$
+and \eqref{eq:pull} show that $\delta X\subseteq\overline{\B(K,G_H)}$.
+Conversely, every element of this closure becomes a coboundary
+in $E$. In fact $E$ is a product of discrete groups and
+$\B(K,E)$ is closed by the split projections onto finite products
+and Proposition~\ref{prop:milnor}. A primitive in $E$ lies in $X$
+by Lemma~\ref{lem:rectify} applied after $q$. We have thus obtained
+two continuous open surjections
+\[
+   \overline{\B(K,G_H)}\ \xleftarrow{\ \delta\ }\ X\
+                           \xrightarrow{\ q_*\ }\ T^I .
+\]
+By \eqref{eq:pull} the subgroups on the two sides have the same
+preimage. This gives \eqref{eq:quot} and the class assertion by
+Lemma~\ref{lem:open}.
+\end{proof}
+
+\subsection{Rows of characters}
+We recall the construction in \cite[Section 9, Theorem 9.13]{Lupini},
+spelling out the topology because the morphisms into $H$ depend on
+it. Fix a nonzero countable ordinal $\alpha$. Label the root of a
+tree by $\alpha$. A vertex labeled $\gamma>0$ has children indexed
+by $j\ge1$. Their labels are all $\delta$ if $\gamma=\delta+1$.
+At a limit $\gamma$ the labels follow a fixed strictly increasing
+sequence cofinal in $\gamma$. A vertex of label zero is a leaf.
+All branches terminate since the labels decrease strictly.
+
+For a nonzero countable discrete abelian group $A$, place an
+element of $A^{\N_{>0}}$ at every leaf. Thus the input belongs
+to $A^I$ with $I$ the set of pairs consisting of a leaf and a
+column. At a nonleaf vertex the values of the children form a row
+of vectors. Require convergence of this row in $A^{\N_{>0}}$ and
+take its limit as the value at the vertex. Each column of the row
+is therefore eventually constant, with its own cutoff. Perform
+this operation at all nonleaf vertices below the root.
+
+There are three choices of a condition at the root.
+\begin{enumerate}
+\item Impose no additional condition, giving $F_{<\alpha}(A)$.
+\item Require convergence of the root row, giving $F_\alpha(A)$.
+\item Require only that the first column of the root row be
+eventually zero, giving $Z_\alpha(A)$.
+\end{enumerate}
+Use the leaf coordinates together with the following coordinates
+for the topology. At each required convergence include each whole
+column of the row as one coordinate in the countable discrete
+group of eventually constant sequences. For the third choice
+include the first column at the root in the discrete group of
+finitely supported sequences. This is the graph topology of
+\cite[Section 9]{Lupini}. Agreement in the first $m$ columns of
+a row for every child is precisely uniform agreement on those
+columns. These graph coordinates realize a closed subgroup of a
+product of countable discrete groups, since taking a limit of a
+discrete eventually constant column is continuous in this topology.
+
+Choose the tree and the final condition according to the following
+table. As in \eqref{eq:list}, $\lambda$ is zero or a countable
+limit and $n$ is finite. Write $H(A)$ for the indicated subgroup.
+\[
+\begin{array}{c|c|c}
+   \alpha& H(A) &\text{exact class in }A^I\\ \hline
+   \lambda>0&F_{<\lambda}(A)&\Pie\lambda\\
+   1+\lambda&Z_{1+\lambda}(A)&\Sig{1+\lambda+1}\\
+   1+\lambda+n,\ n\ge1& Z_{1+\lambda+n}(A)&\Dif{1+\lambda+n+1}\\
+   1+\lambda+n&F_{1+\lambda+n}(A)&\Pie{1+\lambda+n+2}
+\end{array}
+\]
+The exact classes in this table are the content of
+\cite[Theorem 9.13]{Lupini}. We use the abelian group $A$ itself
+in the construction there. The table holds with the same choice
+of tree for all the indicated groups $A$.
+
+\begin{lemma}\label{lem:rows}
+For each choice in the table, $H=H(C)$ satisfies the hypotheses
+of Proposition~\ref{prop:pull}. If $K$ is disconnected then
+\[
+                             H_K=H(T)
+                          \quad\text{inside } T^I.
+\]
+\end{lemma}
+\begin{proof}
+Every finitely supported leaf input is allowed. Above the leaves
+all limits for such an input are zero. Fix $m\ge1$ and choose a
+function $R:C\to C$ with $mR(c)=c$ and $R(0)=0$. Apply $R$
+to each leaf coordinate. By induction on the labels this applies
+$R$ to every derived value, since a constant tail remains constant.
+It also preserves the eventual zero condition. In particular the
+subgroups on which finitely many of the discrete graph coordinates
+are zero are divisible, as is $H$. These subgroups form a
+neighborhood basis. By \cite[Theorem 4.18]{CCL}, $H$ is a product
+of countable discrete divisible groups.
+
+For a continuous homomorphism $K\to H$, a whole column in a
+required row takes only finitely many values, by compactness and
+discreteness of the column coordinate. There is a common cutoff
+for this column over all of $K$. Thus its sequence of characters
+is eventually constant \emph{as a sequence in $T$}, and the limit
+is the character at the parent. The terminal zero condition
+likewise gives finite support in the first column of characters.
+This proves $H_K\subseteq H(T)$.
+
+Conversely, evaluate the leaf characters of a point of $H(T)$ at
+each $u\in K$. Induction on the labels shows that each resulting
+row satisfies the required condition and the derived characters
+are the prescribed ones. A column which stabilizes after $m$
+terms as characters is determined by its first $m+1$ evaluations.
+Each of these is a continuous finite-valued map, so the whole
+discrete column depends continuously on $u$. The same argument
+applies to a first column with finite support. This proves
+continuity in the graph topology and gives the reverse inclusion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:spectrum}]
+The upper bounds follow from Section~\ref{sec:spectrum}. A compact
+abelian group is disconnected precisely when its dual has nonzero
+torsion. Indeed, finite characters factor through the profinite
+quotient by the identity component, and a nonzero profinite group
+has a nonzero finite quotient. For any row of the table take $G_H$
+from \eqref{eq:kernel} using $H=H(C)$. The group is independent
+of $K$. By Lemma~\ref{lem:rows} and Proposition~\ref{prop:pull},
+the exact class in the table is attained in the closure of
+$\B(K,G_H)$ whenever $K$ is disconnected. These classes are
+preserved on passing from a closed subspace to the ambient space,
+by relativization and intersection with that subspace. The lower
+bounds persist by restriction.
+
+If $K$ is profinite, torsion of $D$ and divisibility of every
+discrete quotient of $G_H$ give zero tensors. Hence
+$\overline{\B(K,G_H)}=\zz(K,G_H)$ by
+Proposition~\ref{prop:milnor}. Two primitives differ by a
+homomorphism, and such a homomorphism vanishes by the absence
+of nonzero compact subgroups. Proposition~\ref{prop:complexity}
+gives the assertions about continuous cocycles and potential
+complexity.
+\end{proof}
+
+\section{Examples and computations}\label{sec:examples}
+
+\subsection{Countable coefficients and unbounded denominators}
+
+For a countable discrete $A$ put $M=A/A[p^\infty]$.
+The answer to the countable case of \cite[Question 5.4]{Richter}
+can be written
+\[
+ \HB(\Z_p,A)\ \simeq\ C_{p^\infty}^{(\kappa)},\qquad
+          \kappa=\dim_{\mathbb F_p} M/pM.
+\]
+In fact $A[1/p]=M[1/p]$ and $M$ embeds in this group. The
+quotient by $M$ is a divisible $p$-group. Its subgroup killed by
+$p$ is identified with $M/pM$ via $a\mapsto a/p+M$.
+Starting with a basis of this subgroup, successively take $p$th
+roots of each basis vector. The resulting Prüfer groups form a
+direct sum, since a nonzero kernel of the map from their external
+sum would meet the subgroup killed by $p$. They exhaust the
+quotient by induction on the order, using divisibility of the sum.
+In particular $A=\Z$ gives one Prüfer group, and any torsion $A$
+gives zero.
+
+Take now $G=\Z^{\N_{>0}}$ with the product topology.
+Theorem~\ref{th:local} gives
+\[
+     L_p(G)=\Z[1/p]^{\N_{>0}},\qquad
+     \HB(\Z_p,G)=C_{p^\infty}^{\N_{>0}}.
+\]
+The sequence with $j$th entry $p^{-j}+\Z$ has infinite order.
+In $G[1/p]$ the denominator exponents are bounded across all
+coordinates, so localizing $G$ directly would miss this class.
+
+\subsection{A dense image with unique primitives}
+Use $I=\N_{>0}$ and $H=C^{(I)}$ with its discrete topology in
+\eqref{eq:kernel}. Then
+\[
+                 G_H=\{u\in\Q^I:u_i\in\Z
+                                      \text{ for all large }i\},
+\]
+with $\Z^I$ open in its product topology. A map from $K$ into
+$H$ has finite image when it is continuous, so
+$H_K=T^{(I)}$. Every finitely supported tuple of characters
+occurs. Thus \eqref{eq:quot} reads
+\[
+             \overline{\B}/\B \ \cong\ T^I/T^{(I)}.
+\]
+For $T\ne0$ the finite-support subgroup is dense, meager and
+$\Sig2$. It cannot be a dense $G_\delta$ by Baire category.
+The splitting problem has exact class $\Sig2$.
+
+For $K=\Z_p$ one can see the obstruction directly.
+Quotient by the subgroup of $\Z^I$ vanishing on the first $n$
+coordinates to obtain
+$\Q^n\oplus\bigoplus_{i>n}C$. Localization replaces $C$ by
+$\Q/\Z[1/p]$. The inverse limit thus consists of the rational
+sequences eventually in $\Z[1/p]$, since each finite prefix fixes
+the rational values there and the remaining residues must have
+finite support. A sequence constantly $1/p$ gives an extension
+which splits in every discrete quotient and has no global
+primitive. Its truncation to the first $n$ entries, extended by
+zeros, represents a split class and agrees with it in the $n$th
+localized quotient. Thus the truncations converge to it in $L_p(G)$.
+Here the obstruction is entirely one of compatibility. Any
+primitive, when it exists, is unique.
+
+\subsection{The example with one coordinate at each prime}
+Let $G$ and $U$ be as at the start of the paper. A basis in $U$
+is given by vanishing on finite sets of primes. For each fixed
+prime $\ell$ every extension over a pro-$\ell$ abelian base
+splits. Indeed, require the $\ell$th coordinate of a small element
+to vanish as well. Division by any power of $\ell$ is then possible
+in the original neighborhood, since multiplication by $\ell$ on
+each other primary component is an automorphism preserving $C_p$.
+The proof of Lemma~\ref{lem:null} applies with these powers.
+
+Let $\mathcal P$ denote all primes. With $P=\prod_{p\in\mathcal P}
+\Z/p$ the presentation is diagonal and gives
+\[
+ \HB(P,G)=
+  \frac{c_0(\mathcal P,G)}{\{(p y_p)_p:y\in c_0(\mathcal P,G)\}}
+             \ \simeq\
+       \frac{\prod_p C_p}{\bigoplus_p C_p}.
+\]
+To see the last isomorphism, take the $p$th coordinate of the
+$p$th member $x_p$ of a null family. These diagonal values belong
+to $C_p$ with only finitely many exceptions. Ignore the exceptions
+modulo the direct sum. This defines a surjective homomorphism
+by taking families supported on the diagonal. A null family of
+roots necessarily gives zero diagonal eventually. Conversely, if
+the diagonal is eventually zero, choose zero roots on those
+diagonal entries and divide uniquely off the diagonal. The
+resulting family is null by the finite-coordinate description of
+the neighborhoods. The finitely many exceptional roots exist
+by divisibility. This proves the formula. The initial cocycle has
+nonzero diagonal at every prime.
+
+\subsection{The closed cases}
+For a nontrivial $K$ take first $G=\Z$. The splitting set is
+proper and clopen by Proposition~\ref{prop:discrete}, since
+$\Chr\ne0$. For $G=\Z^{\N}$ splitting is coordinatewise, so
+the set is closed and has empty interior. A nonsplit cocycle in
+one arbitrarily late coordinate witnesses failure of openness.
+Together with Theorem~\ref{th:spectrum} these examples also give
+the closed cases over every nontrivial base.
+
+\Needspace{14\baselineskip}
+\subsection*{Verification}
+The accompanying Lean files verify forty-nine statements. They
+include exactness under passage to the inverse limit with the
+one-level hypotheses of Section~\ref{sec:disc}, the recurrence
+test for localization, the null-family criterion, the interval
+identity \eqref{eq:missing} under the missing-witness hypothesis,
+and the iteration giving the uniform linear bound. The files also
+prove the equivalence of surjectivity of $\Delta$ and stabilization
+for countable abelian towers, as well as equality of stable and
+coherent images. For the converse they give a second proof.
+If the images at a level drop infinitely often, enumerate the
+possible values at that level. At each strict drop choose the next
+right-hand side to exclude the next value. The resulting system
+has no solution.
+
+Further checks cover the algebraic lifting obstruction and the
+uniformity of the column cutoff on compact sets. The measurable
+comparison, the duality arguments and the transfinite construction
+are proved in the text. In twenty finite cases a separate program
+enumerates the normalized symmetric arrays, checks the cocycle
+identity, and compares all resulting classes with the carries.
+It also tests the localization recurrence and the cyclic criteria.
+
+\section*{Acknowledgment}
+The author set the research objective and requested explicit proofs
+and reproducible checks. Astra, an AI assistant from OpenAI, selected
+the problem, developed the constructions and proofs, reviewed the
+literature, wrote the manuscript, and prepared the finite computations
+and partial Lean verification.
+
+\Needspace{7\baselineskip}
+\begin{thebibliography}{10}
+\bibitem{AM}
+T. Austin and C. C. Moore,
+\href{https://doi.org/10.1007/s00208-012-0868-z}{Continuity properties
+of measurable group cohomology},
+\emph{Math. Ann.} \textbf{356} (2013), 885--937.
+Numbering as in
+\href{https://arxiv.org/abs/1004.4937v4}{arXiv:1004.4937v4}.
+
+\bibitem{BLP}
+J. Bergfalk, M. Lupini and A. Panagiotopoulos,
+\href{https://doi.org/10.1112/plms.12631}{The definable content of
+homological invariants I, $\Ext$ and $\dlim$},
+\emph{Proc. Lond. Math. Soc.} (3) \textbf{129} (2024), no.~3, e12631.
+Preprint \href{https://arxiv.org/abs/2008.08782v5}{arXiv:2008.08782v5}.
+
+\bibitem{CCL}
+M. Casarosa, A. Codenotti and M. Lupini,
+\href{https://www.tac.mta.ca/tac/volumes/45/17/45-17abs.html}{Homological
+algebra of pro-Lie Polish abelian groups},
+\emph{Theory Appl. Categ.} \textbf{45} (2026), no.~17, 602--659.
+
+\bibitem{Kechris}
+A. S. Kechris,
+\href{https://doi.org/10.1007/978-1-4612-4190-4}{\emph{Classical
+Descriptive Set Theory}}, Graduate Texts in Mathematics 156,
+Springer, 1995.
+
+\bibitem{Kryuchkov}
+N. I. Kryuchkov,
+\href{https://www.mathnet.ru/eng/sm2824}{On the Abelian extensions
+of locally compact Abelian groups}, \emph{Math. USSR-Sb.}
+\textbf{41} (1982), 511--522.
+
+\bibitem{Lupini}
+M. Lupini, Complexity classes of Polish subgroups,
+\href{https://arxiv.org/abs/2202.01965v2}{arXiv:2202.01965v2},
+26 November 2026.
+
+\bibitem{Moore}
+C. C. Moore,
+\href{https://doi.org/10.1090/S0002-9947-1976-0414775-X}{Group
+extensions and cohomology for locally compact groups. III},
+\emph{Trans. Amer. Math. Soc.} \textbf{221} (1976), 1--33.
+
+\bibitem{Morris}
+S. A. Morris,
+\href{https://doi.org/10.1017/CBO9780511600722}{\emph{Pontryagin
+Duality and the Structure of Locally Compact Abelian Groups}},
+London Mathematical Society Lecture Note Series 29, Cambridge
+University Press, 1977.
+
+\bibitem{Real}
+Z. Nie,
+\href{https://ghoulrabbit.github.io/splitting-borel-extensions/}{Splitting
+Borel extensions by Fréchet spaces}, preprint, version 1.0, 2026.
+
+\bibitem{Richter}
+L. Richter, All Borel group extensions of finite-dimensional real
+space are trivial,
+\href{https://arxiv.org/abs/2505.07216v1}{arXiv:2505.07216v1},
+12 May 2025.
+\end{thebibliography}
+\end{document}

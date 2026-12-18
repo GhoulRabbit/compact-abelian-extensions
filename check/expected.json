@@ -1,0 +1,228 @@
+{
+  "arrays": 118707,
+  "cases": [
+    {
+      "base": [
+        2
+      ],
+      "classes": 2,
+      "coboundaries": 1,
+      "cocycles": 2,
+      "modulus": 2,
+      "symmetric_arrays": 2
+    },
+    {
+      "base": [
+        2
+      ],
+      "classes": 1,
+      "coboundaries": 3,
+      "cocycles": 3,
+      "modulus": 3,
+      "symmetric_arrays": 3
+    },
+    {
+      "base": [
+        2
+      ],
+      "classes": 2,
+      "coboundaries": 2,
+      "cocycles": 4,
+      "modulus": 4,
+      "symmetric_arrays": 4
+    },
+    {
+      "base": [
+        2
+      ],
+      "classes": 2,
+      "coboundaries": 3,
+      "cocycles": 6,
+      "modulus": 6,
+      "symmetric_arrays": 6
+    },
+    {
+      "base": [
+        2
+      ],
+      "classes": 2,
+      "coboundaries": 4,
+      "cocycles": 8,
+      "modulus": 8,
+      "symmetric_arrays": 8
+    },
+    {
+      "base": [
+        3
+      ],
+      "classes": 1,
+      "coboundaries": 4,
+      "cocycles": 4,
+      "modulus": 2,
+      "symmetric_arrays": 8
+    },
+    {
+      "base": [
+        3
+      ],
+      "classes": 3,
+      "coboundaries": 3,
+      "cocycles": 9,
+      "modulus": 3,
+      "symmetric_arrays": 27
+    },
+    {
+      "base": [
+        3
+      ],
+      "classes": 1,
+      "coboundaries": 16,
+      "cocycles": 16,
+      "modulus": 4,
+      "symmetric_arrays": 64
+    },
+    {
+      "base": [
+        3
+      ],
+      "classes": 1,
+      "coboundaries": 25,
+      "cocycles": 25,
+      "modulus": 5,
+      "symmetric_arrays": 125
+    },
+    {
+      "base": [
+        3
+      ],
+      "classes": 3,
+      "coboundaries": 12,
+      "cocycles": 36,
+      "modulus": 6,
+      "symmetric_arrays": 216
+    },
+    {
+      "base": [
+        4
+      ],
+      "classes": 2,
+      "coboundaries": 4,
+      "cocycles": 8,
+      "modulus": 2,
+      "symmetric_arrays": 64
+    },
+    {
+      "base": [
+        4
+      ],
+      "classes": 1,
+      "coboundaries": 27,
+      "cocycles": 27,
+      "modulus": 3,
+      "symmetric_arrays": 729
+    },
+    {
+      "base": [
+        4
+      ],
+      "classes": 4,
+      "coboundaries": 16,
+      "cocycles": 64,
+      "modulus": 4,
+      "symmetric_arrays": 4096
+    },
+    {
+      "base": [
+        4
+      ],
+      "classes": 1,
+      "coboundaries": 125,
+      "cocycles": 125,
+      "modulus": 5,
+      "symmetric_arrays": 15625
+    },
+    {
+      "base": [
+        5
+      ],
+      "classes": 1,
+      "coboundaries": 16,
+      "cocycles": 16,
+      "modulus": 2,
+      "symmetric_arrays": 1024
+    },
+    {
+      "base": [
+        5
+      ],
+      "classes": 1,
+      "coboundaries": 81,
+      "cocycles": 81,
+      "modulus": 3,
+      "symmetric_arrays": 59049
+    },
+    {
+      "base": [
+        2,
+        2
+      ],
+      "classes": 4,
+      "coboundaries": 2,
+      "cocycles": 8,
+      "modulus": 2,
+      "symmetric_arrays": 64
+    },
+    {
+      "base": [
+        2,
+        2
+      ],
+      "classes": 1,
+      "coboundaries": 27,
+      "cocycles": 27,
+      "modulus": 3,
+      "symmetric_arrays": 729
+    },
+    {
+      "base": [
+        2,
+        2
+      ],
+      "classes": 4,
+      "coboundaries": 16,
+      "cocycles": 64,
+      "modulus": 4,
+      "symmetric_arrays": 4096
+    },
+    {
+      "base": [
+        2,
+        3
+      ],
+      "classes": 2,
+      "coboundaries": 16,
+      "cocycles": 32,
+      "modulus": 2,
+      "symmetric_arrays": 32768
+    }
+  ],
+  "cocycles": 565,
+  "cyclic_orders": {
+    "finite_groups": 59,
+    "gap_equalities": 402,
+    "stationary_transitions": 1791,
+    "summand_tests": 328
+  },
+  "localization": {
+    "finite_tails": 131001,
+    "integer_sums": 750
+  },
+  "restricted_roots": {
+    "11": 11,
+    "13": 13,
+    "2": 2,
+    "3": 3,
+    "5": 5,
+    "7": 7
+  }
+}
