@@ -5,7 +5,9 @@ Preprint 1.0 · 19 December 2026
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [Preprint page](https://ghoulrabbit.github.io/compact-abelian-extensions/) · [Cite this version](https://github.com/GhoulRabbit/compact-abelian-extensions/tree/v1.0) · [Lean statements](lean/README.md) · [Exact tests](check/verify.py)
 
-## What is the Borel second cohomology of the p-adic integers?
+## Second Borel cohomology of the p-adic integers
+
+What is the Borel second cohomology of the p-adic integers?
 
 [Linus Richter, Question 5.4](https://arxiv.org/abs/2505.07216v1) asks for its structure with countable or more general Borel coefficients. This paper treats every countable abelian group and, more generally, every abelian Polish group with a basis of open subgroups (prodiscrete group). Throughout, cocycles are symmetric and the action is trivial.
 
@@ -18,7 +20,9 @@ $$
 
 For a countable discrete $A$, put $M=A/A[p^\infty]$. The answer is a direct sum of $\dim_{\mathbb F_p} M/pM$ copies of the Prüfer group. For $G=\mathbb Z^{\mathbb N}$ one obtains the countable **product** of Prüfer groups. A class represented by the sequence of fractions $1/p,1/p^2,\ldots$ has infinite order.
 
-## Which compact groups give the same splitting test?
+## Compact groups with equivalent splitting criteria
+
+Which compact groups give the same splitting test?
 
 For a compact metrizable abelian group $K$ with character group $D$, choose a countable free presentation with relation map $d$. Theorem 2.1 presents the cohomology as the cokernel of $d$ acting on null families in $G$. Proposition 4.1 identifies the obstruction to compatibility of primitives at successive levels with the first derived inverse limit of $\operatorname{Hom}(K,A_n)$.
 
@@ -48,4 +52,4 @@ For the PDF, run `xelatex -no-shell-escape paper.tex` three times with Times New
 
 Zirun Nie (2026). *Splitting and complexity of abelian extensions of compact groups*. [Version 1.0](https://github.com/GhoulRabbit/compact-abelian-extensions/tree/v1.0).
 
-The author set the research objective and requested explicit proofs and reproducible checks. Astra, an AI assistant from OpenAI, selected the problem, developed the constructions and proofs, reviewed the literature, wrote the manuscript, and prepared the finite computations and partial Lean verification.
+I set the research objective and requested explicit proofs and reproducible checks. Astra, an AI assistant from OpenAI, selected the problem, developed the constructions and proofs, reviewed the literature, wrote the manuscript, and prepared the finite computations and partial Lean verification.
