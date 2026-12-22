@@ -15,7 +15,7 @@ lake env python -B verify.py --report rerun.txt
 
 [verify.py](verify.py) copies the proof sources to a fresh directory, takes Mathlib and its dependencies from the Lean search path, rebuilds with warnings treated as errors and inspects the axioms of every named theorem. The [included log](verification.txt) gives the compiler version, source hashes and axiom lists. An independent build from a different checkout may have a different version header.
 
-## Exactly what is checked
+## Verified identities and their hypotheses
 
 * [Exact](CompactExt/Exact.lean) proves the kernel and splitting identities for a commutative square of additive maps with the lifting and detection hypotheses in Section 3. [Comparison](CompactExt/Comparison.lean) proves the compatible kernel and surjectivity assertions in the countable inverse limit, assuming exactness at one level and surjectivity on the relation groups. The hypotheses for the character matrices are proved in the manuscript.
 * [Tower](CompactExt/Tower.lean) proves surjectivity of the difference operator from the Mittag–Leffler condition via nonempty affine sets of reachable initial values. [Diagonal](CompactExt/Diagonal.lean) proves the converse for towers of countable abelian groups. It enumerates all possible initial values at a level and excludes them successively at strict drops. The equivalence is `CompactExt.diff_surj_iff_ml`. [Lift](CompactExt/Lift.lean) proves that sufficiently late images are exactly the images of coherent families. This is the tower argument of Proposition 4.1 and the uniformity used in Sections 6 and 7.
