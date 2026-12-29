@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Group.Hom.Basic
-import Mathlib.Data.Countable.Basic
+import Mathlib.Basic.Countable.Basic
 import Mathlib.Data.Nat.Find
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Choose

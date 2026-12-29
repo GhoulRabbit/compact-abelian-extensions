@@ -48,7 +48,7 @@ theorem small_from_lift (ant : Antitone U) (hl : LiftNull U) : SmallRoots U := b
   classical
   intro n
   by_contra h
-  push_neg at h
+  push Not at h
   choose x hx m hm hbad using h
   have hn : Null U x := fun k => ⟨k, fun i hi => ant hi (hx i)⟩
   obtain ⟨y, hy, he⟩ := hl x hn m hm
@@ -61,7 +61,7 @@ theorem all_from_lift (hl : LiftNull U) : AllRoots G := by
   have hv : Null U v := by
     intro n
     refine ⟨1, fun i hi => ?_⟩
-    simpa [v, Nat.ne_of_gt hi] using (U n).zero_mem
+    simp [v, Nat.ne_of_gt hi]
   obtain ⟨y, _, h⟩ := hl v hv (fun _ => m) (fun _ => hm)
   exact ⟨y 0, by simpa [v] using h 0⟩
 

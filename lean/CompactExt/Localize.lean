@@ -40,7 +40,7 @@ theorem tail_scale (p : ℕ) (x : ℕ → G) (g : G) (V : AddSubgroup G) (N : �
     (hN : ∀ i ≥ N, x i ∈ V) (k : ℕ) :
     remainder p x g (N+k) - p^k • remainder p x g N ∈ V := by
   induction k with
-  | zero => simpa using V.zero_mem
+  | zero => simp
   | succ k ih =>
     rw [← Nat.add_assoc, remainder_step, pow_succ', mul_smul]
     have h := V.sub_mem (V.nsmul_mem ih p) (hN (N+k) (Nat.le_add_right _ _))

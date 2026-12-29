@@ -1,0 +1,474 @@
+{
+  "auditImports": [
+    "CompactExt.lean"
+  ],
+  "axiomChanges": {
+    "CompactExt.block_iff": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CompactExt.comparison_injective": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "propext"
+      ]
+    },
+    "CompactExt.comparison_kernel": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "propext"
+      ]
+    },
+    "CompactExt.comparison_split": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "propext"
+      ]
+    },
+    "CompactExt.comparison_step": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "propext"
+      ]
+    },
+    "CompactExt.comparison_surjective": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Classical.choice",
+        "propext"
+      ]
+    },
+    "CompactExt.delta_kernel": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "propext"
+      ]
+    },
+    "CompactExt.extend_below": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CompactExt.reach_sub": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "propext"
+      ]
+    },
+    "CompactExt.split_iff_lift": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Classical.choice",
+        "propext"
+      ]
+    }
+  },
+  "axioms": {
+    "CompactExt.affine_stable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.all_from_lift": [
+      "propext"
+    ],
+    "CompactExt.all_of_retracts": [
+      "propext"
+    ],
+    "CompactExt.block_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.comparison_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.comparison_kernel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.comparison_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.comparison_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.comparison_surjective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.delta_cycle": [
+      "propext"
+    ],
+    "CompactExt.delta_kernel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.delta_symmetric": [],
+    "CompactExt.diagonal_avoids": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.diff_surj_iff_ml": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.drops_unbounded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.exclude_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.extend_below": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.finite_dependence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.gap_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.gap_sub": [
+      "propext"
+    ],
+    "CompactExt.iterate_orders": [
+      "propext"
+    ],
+    "CompactExt.kernel_limit": [
+      "Classical.choice",
+      "propext"
+    ],
+    "CompactExt.lift_from_small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.lift_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.lift_stable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.local_iff_null": [
+      "propext"
+    ],
+    "CompactExt.localization_test": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.minimal_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.missing_interval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.ml_surj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.null_lifting_criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.reach_add": [
+      "propext"
+    ],
+    "CompactExt.reach_mono": [],
+    "CompactExt.reach_nonempty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.reach_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.relation_iff": [
+      "propext"
+    ],
+    "CompactExt.remainder_step": [
+      "propext"
+    ],
+    "CompactExt.row_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.row_uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.small_from_lift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.small_of_stable": [
+      "propext"
+    ],
+    "CompactExt.split_iff_lift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.stable_iff_no_higher": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.stable_of_small": [
+      "propext"
+    ],
+    "CompactExt.stable_power": [
+      "propext"
+    ],
+    "CompactExt.step_iff_no_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.surj_ml": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompactExt.tail_scale": [
+      "propext"
+    ],
+    "CompactExt.transfer_orders": [
+      "propext"
+    ]
+  },
+  "compilerOptions": [
+    "-j",
+    "1"
+  ],
+  "formalizationTag": "lean-v4.37.1",
+  "format": 1,
+  "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "method": "Direct compilation and named axiom queries. The original version-specific wrapper was not run.",
+  "modules": [
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "CompactExt/Comparison.lean",
+      "sha256": "7a37f4db10f0be6b58c8e750d9bc750d4fd35c001d78113d9e0ae7105d797582",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "CompactExt/Exact.lean",
+      "sha256": "450b81f2711c9398b481835a16f5653a54d2e57f05e2a29757c7b5f34afa8713",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "CompactExt/Heights.lean",
+      "sha256": "2a357495733e7f6591e0310f21aa88978b7e7fe7394c1d0841cf012d7e9b004b",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "CompactExt/Null.lean",
+      "sha256": "04cdaf39157b1270c6d764943efb6080c1ecb373478718b9dcbb18a48647f072",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "CompactExt/Pullback.lean",
+      "sha256": "eb635c2e50412aae5081b16c345dae216211618373a7edae13c0d8a7372514f6",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "CompactExt/Rows.lean",
+      "sha256": "40d6f14ba86b81b95ba46ed39921f28852ad0b97acf320e7ba3e940ffaa62f46",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "CompactExt/Tower.lean",
+      "sha256": "1652039ed86530ec413774a9c96facb2913e4fb026e0cd16c257ce3ed03e979d",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "CompactExt/Heights.lean"
+      ],
+      "path": "CompactExt/Gaps.lean",
+      "sha256": "41ee649030b6ca03317d7ea6ac03d89377f2e469ddbca7401e54359e9141b554",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "CompactExt/Null.lean"
+      ],
+      "path": "CompactExt/Localize.lean",
+      "sha256": "37d3a2d947fb9ac0a0c7950beecc3d26d2df98f2823ff0a4e83b98c936d89421",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "CompactExt/Null.lean"
+      ],
+      "path": "CompactExt/Retracts.lean",
+      "sha256": "6ee9004dbaccf12b06623c3563882e8370ff62af3c00739a16d141dd2850f36d",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "CompactExt/Tower.lean"
+      ],
+      "path": "CompactExt/Diagonal.lean",
+      "sha256": "f226802815818873c14053794ff1ef4956ff85c505e780e4ddf035a9c859ae68",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "CompactExt/Comparison.lean",
+        "CompactExt/Tower.lean"
+      ],
+      "path": "CompactExt/Lift.lean",
+      "sha256": "3334364d4a2687be293fee243158b0c3778dbee1eda402cce84a4443c2c63dc4",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "CompactExt/Gaps.lean",
+        "CompactExt/Null.lean"
+      ],
+      "path": "CompactExt/Profiles.lean",
+      "sha256": "8c346e3525fdca6188837703096efca13efa1251453061215fcff1d7480455a0",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "CompactExt/Comparison.lean",
+        "CompactExt/Diagonal.lean",
+        "CompactExt/Exact.lean",
+        "CompactExt/Gaps.lean",
+        "CompactExt/Heights.lean",
+        "CompactExt/Lift.lean",
+        "CompactExt/Localize.lean",
+        "CompactExt/Null.lean",
+        "CompactExt/Profiles.lean",
+        "CompactExt/Pullback.lean",
+        "CompactExt/Retracts.lean",
+        "CompactExt/Rows.lean",
+        "CompactExt/Tower.lean"
+      ],
+      "path": "CompactExt.lean",
+      "sha256": "728ba9e24751f123d7b790a4e82e382f9fc048493d48c8951f73d2620c483c98",
+      "warnings": 0
+    }
+  ],
+  "packages": {
+    "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+    "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+    "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+    "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+    "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+    "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+    "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+  },
+  "paperVersion": "1.0",
+  "previousCommit": "711739f110b4f7cf8f0aeb13a242dcb2f4e6747a",
+  "priorAxiomCount": 49,
+  "scope": "Compilation of the listed Lean sources. See README.md for the scope of the proofs.",
+  "sourceFiles": 14,
+  "warningCount": 0
+}

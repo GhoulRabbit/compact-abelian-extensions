@@ -2,18 +2,42 @@
 
 [Splitting and complexity of abelian extensions of compact groups](../paper.pdf), version 1.0. The directory contains thirteen proof modules, one aggregate import and 49 named statements.
 
-## Build
+## Lean 4.37.1
 
-With Lean 4.19.0, Lake and Python 3.11 or later, run these commands in this directory. The Mathlib commit is fixed in [lakefile.toml](lakefile.toml).
+14 source files compiled with 0 warnings. The [record](verification-4.37.1.json) gives the source hashes, build order, warning counts and dependency revisions. The [toolchain](lean-toolchain) and [Lake configuration](lakefile.toml) fix Lean and [mathlib](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
+
+The following 2 declarations now depend on `Classical.choice`.
+
+* `CompactExt.block_iff`
+* `CompactExt.extend_below`
+
+The following 6 declarations now depend on `Classical.choice` and `Quot.sound`.
+
+* `CompactExt.comparison_injective`
+* `CompactExt.comparison_kernel`
+* `CompactExt.comparison_split`
+* `CompactExt.comparison_step`
+* `CompactExt.delta_kernel`
+* `CompactExt.reach_sub`
+
+The following 2 declarations now depend on `Quot.sound`.
+
+* `CompactExt.comparison_surjective`
+* `CompactExt.split_iff_lift`
+
+39 previously checked axiom sets are unchanged.
+
+The direct build used the default warning policy. The logs were checked separately for warnings. The earlier scripts and verification records refer to Lean 4.19.0. The current run used direct compilation and separate axiom checks.
+
+From this directory, with Elan, Git and Python 3.11 or later installed, run
 
 ```sh
 lake update
 lake exe cache get
-lake build
-lake env python -B verify.py --report rerun.txt
+python verify-4.37.1.py
 ```
 
-[verify.py](verify.py) copies the proof sources to a fresh directory, takes Mathlib and its dependencies from the Lean search path, rebuilds with warnings treated as errors and inspects the axioms of every named theorem. The [included log](verification.txt) gives the compiler version, source hashes and axiom lists. An independent build from a different checkout may have a different version header.
+The [rebuild script](verify-4.37.1.py) checks the pinned revisions and source hashes, compiles the files in a fresh directory and compares the axiom reports by name. Use `python verify-4.37.1.py --inputs-only` for a source and configuration check without compilation. For the original commands and evidence, check out the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/compact-abelian-extensions/tree/711739f110b4f7cf8f0aeb13a242dcb2f4e6747a).
 
 ## Verified identities and their hypotheses
 

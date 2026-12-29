@@ -5,6 +5,8 @@ Preprint 1.0 · 19 December 2026
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [Preprint page](https://ghoulrabbit.github.io/compact-abelian-extensions/) · [Cite this version](https://github.com/GhoulRabbit/compact-abelian-extensions/tree/v1.0) · [Lean statements](lean/README.md) · [Exact tests](check/verify.py)
 
+**Lean 4.37.1.** [`lean-v4.37.1`](https://github.com/GhoulRabbit/compact-abelian-extensions/tree/lean-v4.37.1) fixes the proof files and toolchain for this check. See [build instructions](lean/README.md) and the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/compact-abelian-extensions/tree/711739f110b4f7cf8f0aeb13a242dcb2f4e6747a). The manuscript remains at version 1.0. Its statements and the scope of the formalization are unchanged. Historical checksums and version-specific scripts apply to the original snapshot.
+
 ## Second Borel cohomology of the p-adic integers
 
 What is the Borel second cohomology of the p-adic integers?

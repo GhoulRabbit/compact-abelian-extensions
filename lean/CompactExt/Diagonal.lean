@@ -15,11 +15,11 @@ variable {r}
 theorem drops_unbounded (h : ¬ ML r) :
     ∃ n, ∀ t, ∃ j ≥ t, DropAt r n j := by
   unfold ML at h
-  push_neg at h
+  push Not at h
   obtain ⟨n,hn⟩ := h
   refine ⟨n,fun t => ?_⟩
   by_contra he
-  push_neg at he
+  push Not at he
   obtain ⟨j,hj,x,hx,hx'⟩ := hn (max t n) (le_max_right _ _)
   apply hx'
   clear hx'
@@ -35,7 +35,7 @@ theorem exclude_value {n j : ℕ} (h : DropAt r n j) (a : ∀ i, H i) (x : H n) 
     ∃ b : H j, ¬ Reach r (Function.update a j b) n (j+1) x := by
   obtain ⟨y,⟨w,hw,hwe⟩,hn⟩ := h
   by_contra hall
-  push_neg at hall
+  push Not at hall
   obtain ⟨u,hu,hue⟩ := hall (diff r w j)
   obtain ⟨v,hv,hve⟩ := hall 0
   apply hn

@@ -47,13 +47,13 @@ theorem lift_stable (hm : ML r) (n : ℕ) :
     let w : ∀ i, H i := fun i => if hi : n ≤ i then (v i hi).val else 0
     have hw (i : ℕ) (hi : n ≤ i) : r i (w (i+1)) = w i := by
       unfold w v
-      rw [dif_pos (show n ≤ i+1 by omega), dif_pos hi, Nat.leRec_succ _ _ hi]
+      rw [dite_eq_left (show n ≤ i+1 by omega), dite_eq_left hi, Nat.leRec_succ _ _ hi]
       exact hnext i _
     obtain ⟨z,hz,hv⟩ := extend_below n w hw
     refine ⟨z,hz,?_⟩
     rw [hv n le_rfl]
     unfold w v
-    rw [dif_pos (le_refl n),Nat.leRec_self]
+    rw [dite_eq_left (le_refl n),Nat.leRec_self]
   · rintro ⟨v,hv,hn⟩
     refine ⟨v,hn,fun i _ _ => ?_⟩
     simp [diff,hv i]

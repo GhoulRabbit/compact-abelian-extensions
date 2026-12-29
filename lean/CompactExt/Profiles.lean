@@ -62,7 +62,6 @@ theorem stable_iff_no_higher (p k : ℕ)
     apply hx
     refine ⟨y,?_⟩
     have e := congrArg (fun z : D => p^(j-k) • z) hy
-    dsimp at e
     rw [smul_smul, smul_smul, ← pow_add, ← pow_add,
         show j-k+(k+1) = j+1 by omega,Nat.sub_add_cancel le] at e
     exact e
